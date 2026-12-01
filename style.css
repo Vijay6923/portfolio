@@ -247,8 +247,12 @@ li {
     position: sticky;
     top: 0;
     z-index: 20;
-    background: #fff;
-    border-bottom: 1px solid var(--rule);
+    background: var(--slate);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.site-header :focus-visible {
+    outline-color: var(--accent-light);
 }
 
 .header-row {
@@ -264,6 +268,7 @@ li {
     font-size: 1.3rem;
     font-weight: 600;
     letter-spacing: -0.015em;
+    color: var(--paper);
     text-decoration: none;
 }
 
@@ -277,29 +282,30 @@ li {
 
 .nav-links a {
     padding: 6px 0;
-    color: var(--muted);
+    color: rgba(255, 255, 255, 0.72);
     text-decoration: none;
     border-bottom: 2px solid transparent;
+    transition: color 150ms ease, border-color 150ms ease;
 }
 
 .nav-links a:hover,
 .nav-links a[aria-current='true'] {
-    color: var(--ink);
-    border-bottom-color: var(--accent);
+    color: #fff;
+    border-bottom-color: var(--accent-light);
 }
 
 .nav-links .nav-resume {
     padding: 7px 16px;
-    color: #fff;
-    background: var(--ink);
+    color: var(--ink);
+    background: #fff;
     border: 0;
     border-radius: 8px;
     font-weight: 600;
 }
 
 .nav-links .nav-resume:hover {
-    color: #fff;
-    background: var(--accent);
+    color: var(--ink);
+    background: var(--accent-light);
 }
 
 .menu-btn {
@@ -309,9 +315,9 @@ li {
     min-height: 44px;
     padding: 0 14px;
     font: 500 0.95rem var(--text);
-    color: var(--ink);
+    color: #fff;
     background: none;
-    border: 1.5px solid var(--ink);
+    border: 1.5px solid rgba(255, 255, 255, 0.5);
     border-radius: 8px;
     cursor: pointer;
 }
@@ -320,8 +326,18 @@ li {
    Hero (centred)
    ------------------------------------------------------------ */
 .hero {
-    padding-block: clamp(72px, 11vw, 140px) clamp(64px, 9vw, 112px);
+    display: flex;
+    align-items: center;
+    min-height: calc(100svh - var(--nav-h));
+    padding-block: clamp(64px, 9vw, 112px);
     text-align: center;
+}
+
+/* Soft vignette: a slightly lighter centre gives the dark band some depth. */
+.hero.band-slate {
+    background:
+        radial-gradient(46% 62% at var(--mx, 50%) var(--my, 36%), rgba(156, 199, 207, 0.1), transparent 70%),
+        radial-gradient(120% 95% at 50% 36%, #2b3748 0%, var(--slate) 64%);
 }
 
 .hero-inner {
@@ -332,24 +348,29 @@ li {
 
 .hero h1 {
     font-family: var(--display);
-    font-size: clamp(3.2rem, 10vw, 7rem);
+    font-size: clamp(3.6rem, 12vw, 8.6rem);
     font-weight: 600;
-    line-height: 0.98;
-    letter-spacing: -0.035em;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    color: var(--paper);
 }
 
 .hero-role {
-    margin-top: 24px;
-    font-size: clamp(1.25rem, 2.6vw, 1.6rem);
-    font-weight: 500;
-    line-height: 1.35;
+    margin-top: 28px;
+    font-family: var(--display);
+    font-size: clamp(1.45rem, 3.2vw, 2.1rem);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--accent-light);
 }
 
 .hero-bio {
     max-width: 50ch;
-    margin: 16px auto 0;
+    margin: 18px auto 0;
     font-size: 1.15rem;
-    color: var(--muted);
+    color: rgba(255, 255, 255, 0.76);
 }
 
 .hero-actions {
@@ -368,7 +389,8 @@ li {
     width: min(100%, 52rem);
     margin-top: clamp(48px, 7vw, 72px);
     padding-top: 28px;
-    border-top: 1px solid var(--rule);
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    color: rgba(255, 255, 255, 0.88);
 }
 
 .hero-facts li {
@@ -384,7 +406,7 @@ li {
 }
 
 .hero-facts .icon {
-    color: var(--accent);
+    color: var(--accent-light);
 }
 
 /* One page-load sequence: the hero elements settle in 70ms apart (transform and opacity only). */
@@ -729,54 +751,131 @@ li {
 }
 
 /* ------------------------------------------------------------
-   Skills
+   Skills (a pipeline: data, models, LLM systems, shipping)
    ------------------------------------------------------------ */
-.skills-grid {
+.section-head {
+    margin-bottom: clamp(36px, 5vw, 56px);
+}
+
+.section-head .section-title {
+    margin-bottom: 14px;
+}
+
+.skills-intro {
+    max-width: 56ch;
+    font-size: 1.1rem;
+    color: var(--muted);
+}
+
+.skills-intro strong {
+    color: var(--ink);
+}
+
+.flow {
+    --flow-gap: clamp(24px, 3vw, 44px);
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 var(--flow-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* The rail that joins the four steps */
+.flow::before {
+    content: '';
+    position: absolute;
+    top: 27px;
+    left: 28px;
+    right: calc(25% - 28px);
+    height: 2px;
+    background: #c9d1da;
+}
+
+.flow-step {
+    position: relative;
+}
+
+/* Arrowheads on the rail, between the nodes */
+.flow-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 22px;
+    left: calc(100% + var(--flow-gap) / 2 - 4px);
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+    border-left: 9px solid #aeb9c6;
+}
+
+.flow-node {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 22px;
+    color: #fff;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 0 6px var(--paper);
+}
+
+.flow-step h3 {
+    font-family: var(--display);
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.flow-sub {
+    margin-top: 6px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: var(--muted);
+}
+
+.flow-list {
+    margin-top: 18px;
+    border-top: 1px solid #c9d1da;
+}
+
+.used-in {
+    display: block;
+    margin-top: 1px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--accent-deep);
+}
+
+.flow-list li {
+    position: relative;
+    padding: 9px 0 9px 18px;
+    line-height: 1.35;
+    color: var(--muted);
     border-bottom: 1px solid var(--rule);
 }
 
-.skill-card {
-    display: grid;
-    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
-    gap: 14px clamp(28px, 5vw, 64px);
-    align-items: start;
-    padding-block: 26px;
-    border-top: 1px solid var(--rule);
-}
-
-.skill-card h3 {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 1.1rem;
+.flow-list li.is-used {
     font-weight: 650;
-    line-height: 1.25;
 }
 
-.skill-icon {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    color: var(--accent);
-    background: var(--accent-soft);
+.flow-list li.is-used {
+    color: var(--ink);
+}
+
+.flow-list li.is-used::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 17px;
+    width: 7px;
+    height: 7px;
+    background: var(--accent);
     border-radius: 50%;
-}
-
-.tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.tags li {
-    padding: 4px 12px;
-    font-size: 0.93rem;
-    line-height: 1.4;
-    background: #fff;
-    border: 1px solid var(--rule);
-    border-radius: 999px;
 }
 
 /* ------------------------------------------------------------
@@ -1110,6 +1209,43 @@ body:has(.resume-modal[open]) {
     }
 }
 
+@media (max-width: 900px) {
+    .flow {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 40px;
+    }
+
+    /* The rail turns vertical */
+    .flow::before {
+        top: 28px;
+        bottom: 28px;
+        left: 27px;
+        right: auto;
+        width: 2px;
+        height: auto;
+    }
+
+    .flow-step {
+        padding-left: 80px;
+        min-height: 56px;
+    }
+
+    .flow-step:not(:last-child)::after {
+        display: none;
+    }
+
+    .flow-node {
+        position: absolute;
+        left: 0;
+        top: 0;
+        margin: 0;
+    }
+
+    .flow-step h3 {
+        padding-top: 14px;
+    }
+}
+
 @media (max-width: 760px) {
     .menu-btn {
         display: inline-flex;
@@ -1126,8 +1262,8 @@ body:has(.resume-modal[open]) {
         align-items: stretch;
         gap: 0;
         padding: 8px 20px 20px;
-        background: #fff;
-        border-bottom: 1px solid var(--rule);
+        background: var(--slate);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .nav-links.is-open {
@@ -1137,7 +1273,7 @@ body:has(.resume-modal[open]) {
     .nav-links a {
         display: block;
         padding: 14px 0;
-        border-bottom: 1px solid var(--rule);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .nav-links .nav-resume {
@@ -1147,8 +1283,7 @@ body:has(.resume-modal[open]) {
     }
 
     .certs,
-    .tl-item,
-    .skill-card {
+    .tl-item {
         grid-template-columns: minmax(0, 1fr);
     }
 
@@ -1162,7 +1297,9 @@ body:has(.resume-modal[open]) {
 
     .hero-facts {
         flex-direction: column;
-        align-items: center;
+        align-items: flex-start;
+        width: min(100%, 19rem);
+        margin-inline: auto;
     }
 }
 

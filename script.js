@@ -68,3 +68,32 @@
         if (e.target === modal) modal.close();
     });
 })();
+
+// ---- Hero spotlight: a soft glow that eases toward the pointer (decorative; skipped for touch and reduced motion) ----
+(function heroSpotlight() {
+    const hero = document.getElementById('home');
+    if (!hero) return;
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!canHover || reduce) return;
+
+    let tx = 50, ty = 36, x = 50, y = 36, raf = null;
+    const tick = () => {
+        x += (tx - x) * 0.08;
+        y += (ty - y) * 0.08;
+        hero.style.setProperty('--mx', x.toFixed(2) + '%');
+        hero.style.setProperty('--my', y.toFixed(2) + '%');
+        raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.05 ? requestAnimationFrame(tick) : null;
+    };
+    hero.addEventListener('pointermove', (e) => {
+        const r = hero.getBoundingClientRect();
+        tx = ((e.clientX - r.left) / r.width) * 100;
+        ty = ((e.clientY - r.top) / r.height) * 100;
+        if (!raf) raf = requestAnimationFrame(tick);
+    });
+    hero.addEventListener('pointerleave', () => {
+        tx = 50;
+        ty = 36;
+        if (!raf) raf = requestAnimationFrame(tick);
+    });
+})();
