@@ -8,6 +8,13 @@
     <meta name="description"
         content="Portfolio of Vijay Kumar, an AI & Data Science Engineer specializing in Scalable AI Systems and LLM Engineering.">
     <meta name="theme-color" content="#f6f7f8">
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f7a'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='white'%3EVK%3C/text%3E%3C/svg%3E">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Vijay Kumar | AI &amp; Data Science Engineer">
+    <meta property="og:description"
+        content="AI engineer and Data Science student at IIT Guwahati, working on long context, retrieval quality and hallucinations in LLM systems.">
+    <meta name="twitter:card" content="summary">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -100,14 +107,8 @@
         <!-- About -->
         <section id="about" class="section">
             <div class="wrap about-grid">
-                <h2 class="about-lead">I like building AI systems that keep working after the demo.</h2>
-                <div class="about-text">
-                    <p>I'm interested in AI systems that stay coherent over long conversations, retrieve the right
-                        thing, and don't make things up.</p>
-                    <p>I'm exploring Machine Learning and Large Language Models at IIT Guwahati. My focus is on
-                        practical problems like context window limits, reducing hallucinations, and scaling AI
-                        systems. I enjoy both the theory and the hands-on side: building applications, fine-tuning
-                        models, and competitive programming.</p>
+                <div class="about-left">
+                    <h2 class="about-lead">I like building AI systems that keep working after the demo.</h2>
                     <div class="edu">
                         <span class="edu-icon"><svg class="icon" aria-hidden="true"><use
                                     href="#i-graduation-cap" /></svg></span>
@@ -118,6 +119,14 @@
                         </div>
                     </div>
                 </div>
+                <div class="about-text">
+                    <p>I'm interested in AI systems that stay coherent over long conversations, retrieve the right
+                        thing, and don't make things up.</p>
+                    <p>I'm exploring Machine Learning and Large Language Models at IIT Guwahati. My focus is on
+                        practical problems like context window limits, reducing hallucinations, and scaling AI
+                        systems. I enjoy both the theory and the hands-on side: building applications, fine-tuning
+                        models, and competitive programming.</p>
+                </div>
             </div>
         </section>
 
@@ -127,9 +136,12 @@
                 <h2 class="section-title">Experience</h2>
                 <div class="timeline">
                     <article class="tl-item">
-                        <p class="tl-when">June 2026 to Oct 2026</p>
+                        <div class="tl-head">
+                            <p class="tl-when">June 2026 to Oct 2026</p>
                         <h3>Tattva Edtech</h3>
                         <p class="tl-role">AI Engineer Intern</p>
+                        </div>
+                        <div class="tl-body">
                         <ul class="points">
                             <li>Built AI-powered features for a UPSC-prep platform: automatic syllabus mapping,
                                 relevance detection, and AI-generated summaries.</li>
@@ -137,11 +149,15 @@
                             <li>Developed React/TypeScript interfaces for AI analysis panels and feedback systems.
                             </li>
                         </ul>
+                        </div>
                     </article>
                     <article class="tl-item">
-                        <p class="tl-when">May 2026 to June 2026, Noida</p>
+                        <div class="tl-head">
+                            <p class="tl-when">May 2026 to June 2026</p>
                         <h3>Just Learn Just Rojgar Solutions</h3>
-                        <p class="tl-role">AI Engineer Intern</p>
+                        <p class="tl-role">AI Engineer Intern, Noida</p>
+                        </div>
+                        <div class="tl-body">
                         <ul class="points">
                             <li>Cut RAG latency by <strong>30%</strong> via retrieval pipeline optimizations and
                                 embedding caching in production.</li>
@@ -150,11 +166,15 @@
                             <li>Added persistent memory to the conversational AI system, enabling context retention
                                 across sessions.</li>
                         </ul>
+                        </div>
                     </article>
                     <article class="tl-item">
-                        <p class="tl-when">Feb 2026 to May 2026, Remote, Japan</p>
+                        <div class="tl-head">
+                            <p class="tl-when">Feb 2026 to May 2026</p>
                         <h3>Kaika AI</h3>
-                        <p class="tl-role">Data Science Intern</p>
+                        <p class="tl-role">Data Science Intern, Remote, Japan</p>
+                        </div>
+                        <div class="tl-body">
                         <ul class="points">
                             <li>Designed a weighted scoring framework evaluating purpose, passion, and skill
                                 dimensions, improving assessment consistency by <strong>25%</strong>.</li>
@@ -163,11 +183,15 @@
                             <li>Created evaluation pipelines to track guardrail effectiveness and model behavior over
                                 time.</li>
                         </ul>
+                        </div>
                     </article>
                     <article class="tl-item">
-                        <p class="tl-when">Ongoing</p>
+                        <div class="tl-head">
+                            <p class="tl-when">Ongoing</p>
                         <h3>NeuralMinds</h3>
                         <p class="tl-role">YouTube content creator (AI/ML)</p>
+                        </div>
+                        <div class="tl-body">
                         <ul class="points">
                             <li>Creating educational content on AI and Machine Learning.</li>
                             <li>Building a community of 200+ learners.</li>
@@ -175,6 +199,7 @@
                         <a href="https://www.youtube.com/@NeuralMinds3" target="_blank" rel="noopener"
                             class="textlink">Visit the channel<svg class="icon icon-end" aria-hidden="true"><use
                                     href="#i-arrow-up-right" /></svg></a>
+                        </div>
                     </article>
                 </div>
             </div>
@@ -211,6 +236,9 @@
                             </ul>
                             <p class="tech"><strong>Built with</strong> Python, Flask, SQLite, Groq API</p>
                             <p class="project-links">
+                                <a class="textlink" href="https://context-shift.vercel.app" target="_blank"
+                                    rel="noopener">Try the live demo<svg class="icon icon-end"
+                                        aria-hidden="true"><use href="#i-arrow-up-right" /></svg></a>
                                 <a class="textlink" href="https://github.com/Vijay6923/ContextShift" target="_blank"
                                     rel="noopener"><svg class="icon" aria-hidden="true"><use
                                             href="#i-github" /></svg>View on GitHub</a>
