@@ -97,3 +97,63 @@
         if (!raf) raf = requestAnimationFrame(tick);
     });
 })();
+
+// ---- Scroll reveal: content eases in as it enters the viewport (once). ----
+// Elements only get hidden after this script has set them up, so without JS everything stays visible.
+(function scrollReveal() {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) return;
+
+    const single = [
+        // [selector, delay in ms]
+        ['.section-head', 0],
+        ['.section-title', 0],
+        ['.about-lead', 0],
+        ['.about-text', 90],
+        ['.edu', 180],
+        ['.tl-item', 0],
+        ['.project', 0],
+        ['.feature', 0],
+        ['.subhead', 0],
+        ['.contact-title', 0],
+        ['.contact-lead', 80],
+        ['.contact-actions', 160],
+        ['.footer-bar', 0],
+    ];
+    // Parents whose children cascade in one after another.
+    const cascades = ['.flow', '.flow-list', '.figures', '.wins', '.certs', '.contact-list'];
+
+    const targets = [];
+    single.forEach(([sel, delay]) => {
+        document.querySelectorAll(sel).forEach((el) => {
+            // A title inside .section-head moves with its parent instead of on its own.
+            if (el.matches('.section-title') && el.closest('.section-head')) return;
+            el.classList.add('reveal');
+            if (delay) el.style.setProperty('--d', delay + 'ms');
+            targets.push(el);
+        });
+    });
+    cascades.forEach((sel) => {
+        document.querySelectorAll(sel).forEach((parent) => {
+            Array.from(parent.children).forEach((child, i) => child.style.setProperty('--i', i));
+            parent.classList.add('reveal-children');
+            targets.push(parent);
+        });
+    });
+
+    const show = (el) => el.classList.add('is-visible');
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                show(entry.target);
+                observer.unobserve(entry.target);
+            });
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -6% 0px' }
+    );
+    targets.forEach((el) => observer.observe(el));
+
+    // Printing, or anything that needs the whole page, should never see hidden content.
+    window.addEventListener('beforeprint', () => targets.forEach(show));
+})();
