@@ -1244,6 +1244,118 @@ strong {
 }
 
 /* ------------------------------------------------------------
+   Resume modal
+   ------------------------------------------------------------ */
+body:has(.resume-modal[open]) {
+    overflow: hidden;
+}
+
+.resume-modal {
+    width: min(960px, 100vw - 32px);
+    height: min(92vh, 1200px);
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1.5px solid var(--ink);
+    border-radius: 14px;
+    overflow: hidden;
+    /* Closed state; also the exit target (faster, accelerating). */
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+    transition:
+        opacity 200ms var(--ease-exit),
+        transform 200ms var(--ease-exit),
+        overlay 200ms allow-discrete,
+        display 200ms allow-discrete;
+}
+
+.resume-modal[open] {
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+    transform: none;
+    transition:
+        opacity var(--dur-std) var(--ease-enter),
+        transform var(--dur-std) var(--ease-enter),
+        overlay var(--dur-std) allow-discrete,
+        display var(--dur-std) allow-discrete;
+}
+
+@starting-style {
+    .resume-modal[open] {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+}
+
+.resume-modal::backdrop {
+    background: rgba(18, 23, 34, 0.55);
+    opacity: 0;
+    transition: opacity 200ms var(--ease-exit), overlay 200ms allow-discrete, display 200ms allow-discrete;
+}
+
+.resume-modal[open]::backdrop {
+    opacity: 1;
+    transition: opacity var(--dur-std) var(--ease-enter), overlay var(--dur-std) allow-discrete,
+        display var(--dur-std) allow-discrete;
+}
+
+@starting-style {
+    .resume-modal[open]::backdrop {
+        opacity: 0;
+    }
+}
+
+.resume-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 14px 10px 20px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+}
+
+.resume-title {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: -0.01em;
+}
+
+.resume-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.resume-close {
+    min-height: 44px;
+    padding: 0 20px;
+    font: 600 0.95rem var(--display);
+    color: var(--ink);
+    background: transparent;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background var(--dur-quick) var(--ease), color var(--dur-quick) var(--ease);
+}
+
+.resume-close:hover {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.resume-frame {
+    flex: 1;
+    width: 100%;
+    border: 0;
+    background: #fff;
+}
+
+/* ------------------------------------------------------------
    Responsive
    ------------------------------------------------------------ */
 @media (min-width: 1000px) {

@@ -123,3 +123,28 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     );
     map.forEach((_, target) => observer.observe(target));
 })();
+
+// ---- Resume modal ----
+(function resumeModal() {
+    const modal = document.getElementById('resume-modal');
+    const frame = document.getElementById('resume-frame');
+    const closeBtn = document.getElementById('resume-close');
+    const triggers = document.querySelectorAll('[data-resume-open]');
+    // Without <dialog> support the links keep working as plain "open in new tab" links.
+    if (!modal || !frame || typeof modal.showModal !== 'function') return;
+
+    const open = (e) => {
+        e.preventDefault();
+        // Load the PDF only when it is first requested.
+        if (!frame.getAttribute('src')) frame.setAttribute('src', 'assets/VijayKumar.pdf#view=FitH');
+        modal.showModal();
+    };
+
+    triggers.forEach((a) => a.addEventListener('click', open));
+    closeBtn.addEventListener('click', () => modal.close());
+
+    // Click on the dimmed backdrop (the dialog element itself, outside its content) closes it.
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.close();
+    });
+})();

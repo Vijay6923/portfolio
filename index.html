@@ -35,7 +35,7 @@
                     <li><a href="#skills">Skills</a></li>
                     <li><a href="#recognition">Recognition</a></li>
                     <li><a href="#contact">Contact</a></li>
-                    <li><a class="nav-resume" href="assets/VijayKumar.pdf" download="Vijay_Kumar_Resume.pdf">Resume</a></li>
+                    <li><a class="nav-resume" href="assets/VijayKumar.pdf" target="_blank" rel="noopener" data-resume-open>Resume</a></li>
                 </ul>
             </nav>
         </div>
@@ -690,11 +690,23 @@
                 </li>
                 <li><a class="textlink" href="https://www.linkedin.com/in/iamvijay7" target="_blank"
                         rel="noopener"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
-                <li><a class="textlink" href="assets/VijayKumar.pdf" download="Vijay_Kumar_Resume.pdf"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i>Resume (PDF)</a></li>
+                <li><a class="textlink" href="assets/VijayKumar.pdf" target="_blank" rel="noopener" data-resume-open><i class="fa-solid fa-file-pdf" aria-hidden="true"></i>Resume (PDF)</a></li>
             </ul>
             <p class="copyright">&copy; 2026 Vijay Kumar</p>
         </div>
     </footer>
+
+    <!-- Resume viewer. Resume links open this instead of downloading; without JS they open the PDF in a new tab. -->
+    <dialog class="resume-modal" id="resume-modal" aria-labelledby="resume-title">
+        <div class="resume-bar">
+            <h2 class="resume-title" id="resume-title">Resume</h2>
+            <div class="resume-actions">
+                <a class="textlink" href="assets/VijayKumar.pdf" download="Vijay_Kumar_Resume.pdf">Download</a>
+                <button type="button" class="resume-close" id="resume-close">Close</button>
+            </div>
+        </div>
+        <iframe class="resume-frame" id="resume-frame" title="Vijay Kumar's resume (PDF)"></iframe>
+    </dialog>
 
     <script src="script.js"></script>
 </body>
