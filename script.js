@@ -197,15 +197,127 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     });
 })();
 
+// ---- Count-up: the four hero numbers climb to their values once, as the console card appears. ----
+(function countUp() {
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+    const list = document.querySelector('.console-list');
+    if (!list) return;
+    const metrics = Array.from(list.querySelectorAll('.metric[data-to]'));
+    if (!metrics.length) return;
+
+    const text = (m, value) =>
+        (m.dataset.prefix || '') + value.toFixed(Number(m.dataset.decimals || 0)) + (m.dataset.suffix || '');
+
+    // Keep each chip at its final width so it does not resize while the digits change.
+    metrics.forEach((m) => {
+        m.style.minWidth = m.getBoundingClientRect().width + 'px';
+        m.style.textAlign = 'center';
+        m.textContent = text(m, 0);
+    });
+
+    const run = (m, delay) => {
+        const to = Number(m.dataset.to);
+        const duration = 900;
+        setTimeout(() => {
+            const start = performance.now();
+            const tick = (now) => {
+                const t = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - t, 3); // ease-out: fast first, gentle landing
+                m.textContent = text(m, to * eased);
+                if (t < 1) requestAnimationFrame(tick);
+                else m.textContent = text(m, to);
+            };
+            requestAnimationFrame(tick);
+        }, delay);
+    };
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+            if (!entries.some((e) => e.isIntersecting)) return;
+            metrics.forEach((m, i) => run(m, 150 + i * 60));
+            observer.disconnect();
+        },
+        { threshold: 0.3 }
+    );
+    observer.observe(list);
+})();
+
+// ---- Stacked project cards: each card shrinks a little as the next one slides over it. ----
+// The sticky stacking itself is pure CSS; this only drives the --p progress and the scale.
+(function stackedProjects() {
+    const stackMq = window.matchMedia(
+        '(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)'
+    );
+    const cards = Array.from(document.querySelectorAll('.project-grid > .project-card'));
+    if (cards.length < 2) return;
+
+    const clear = () =>
+        cards.forEach((card) => {
+            card.style.removeProperty('transform');
+            card.style.removeProperty('--p');
+        });
+
+    // A card taller than the space under the header (for example with "Show more" open) would be cut off at
+    // the bottom while it is stuck. In that case it sticks higher so its bottom stays reachable.
+    const fit = (card) => {
+        card.style.removeProperty('top');
+        if (!stackMq.matches) return;
+        const base = parseFloat(getComputedStyle(card).top);
+        const room = window.innerHeight - card.offsetHeight - 16;
+        if (room < base) card.style.top = Math.max(room, 0) + 'px';
+    };
+    const fitAll = () => cards.forEach(fit);
+    if ('ResizeObserver' in window) {
+        const ro = new ResizeObserver(fitAll);
+        cards.forEach((card) => ro.observe(card));
+    }
+
+    let queued = false;
+    const update = () => {
+        queued = false;
+        if (!stackMq.matches) {
+            clear();
+            return;
+        }
+        cards.forEach((card, i) => {
+            const next = cards[i + 1];
+            if (!next) return;
+            const top = card.getBoundingClientRect().top;
+            const height = card.offsetHeight;
+            const overlap = top + height - next.getBoundingClientRect().top;
+            const p = Math.min(Math.max(overlap / height, 0), 1);
+            card.style.setProperty('--p', p.toFixed(3));
+            card.style.transform = 'scale(' + (1 - p * 0.05).toFixed(4) + ')';
+        });
+    };
+    const queue = () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', () => {
+        fitAll();
+        queue();
+    });
+    stackMq.addEventListener('change', () => {
+        fitAll();
+        queue();
+    });
+    fitAll();
+    update();
+})();
+
 // ---- Scroll reveal: content eases in as it enters the viewport (once). ----
 // Elements only get hidden after this script has set them up, so without JS everything stays visible.
 (function scrollReveal() {
     if (reduceMotion || !('IntersectionObserver' in window)) return;
 
     // These blocks fade in on their own.
-    const single = ['.section-head', '.hero-media', '.about-pills', '.blog-panel', '.footer-cta'];
+    const single = ['.section-head', '.photo-card', '.about-pills', '.blog-panel', '.footer-cta'];
     // Parents whose children cascade in one after another (60ms apart).
-    const cascades = ['.capabilities', '.project-grid', '.research-list', '.achievements-grid', '.skill-rows'];
+    const cascades = ['.console-list', '.capabilities', '.research-list', '.achievements-grid', '.skill-rows'];
 
     const targets = [];
     single.forEach((sel) => {

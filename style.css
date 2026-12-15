@@ -16,6 +16,7 @@
 
     --black: #000000;
     --green: #003C33;
+    --cobalt: #2B44A6;
     --console-bg: #17171C;
     --footer-bg: #17171C;
     --coral: #FF7759;
@@ -110,6 +111,7 @@
 }
 
 html {
+    interpolate-size: allow-keywords;
     scroll-behavior: smooth;
     scroll-padding-top: calc(var(--nav-h) + var(--s-4));
     -webkit-text-size-adjust: 100%;
@@ -247,6 +249,13 @@ strong {
     line-height: 1.4;
     letter-spacing: 0.28px;
     text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.meta {
+    font-size: var(--fs-small);
+    font-weight: 400;
+    line-height: 1.4;
     color: var(--text-muted);
 }
 
@@ -616,6 +625,30 @@ strong {
     color: var(--text-muted);
 }
 
+/* One page-load sequence: the four hero lines rise in, 70ms apart (about 0.7s in all). */
+.hero-copy>* {
+    animation: rise 450ms var(--ease) backwards;
+}
+
+.hero-copy> :nth-child(2) {
+    animation-delay: 70ms;
+}
+
+.hero-copy> :nth-child(3) {
+    animation-delay: 140ms;
+}
+
+.hero-copy> :nth-child(4) {
+    animation-delay: 210ms;
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
 .hero-actions {
     display: flex;
     flex-wrap: wrap;
@@ -633,10 +666,22 @@ strong {
 }
 
 .console-card {
+    display: flex;
+    flex-direction: column;
     padding: var(--s-6);
     color: var(--on-dark);
     background: var(--console-bg);
     border-radius: var(--r-lg);
+}
+
+.console-list {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.console-list li {
+    flex: 1;
 }
 
 .console-head {
@@ -648,7 +693,10 @@ strong {
     padding-bottom: var(--s-4);
 }
 
-.console-card .mono-label {
+.console-title {
+    font-size: var(--fs-small);
+    font-weight: 500;
+    line-height: 1.4;
     color: var(--on-dark-muted);
 }
 
@@ -713,7 +761,7 @@ strong {
     height: 100%;
     min-height: 320px;
     object-fit: cover;
-    object-position: 50% 20%;
+    object-position: 50% 22%;
 }
 
 /* ------------------------------------------------------------
@@ -744,42 +792,70 @@ strong {
     margin-top: var(--s-2);
 }
 
+.about-education {
+    margin-top: var(--s-8);
+}
+
 .about-pills {
     margin-top: var(--s-8);
 }
 
 /* ------------------------------------------------------------
-   Projects (a deep green product band)
+   Projects (one coloured card per project, on the page canvas)
    ------------------------------------------------------------ */
-.panel-green {
-    padding: var(--s-10);
-    color: var(--on-dark);
-    background: var(--green);
-    border-radius: var(--r-lg);
-}
-
-.panel-green .section-title {
-    color: var(--on-dark);
-}
-
 .project-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--s-5);
+    align-items: start;
 }
 
 .project-card {
+    --card-bg: var(--green);
+    --card-fg: var(--on-dark);
+    --card-line: var(--panel-border);
     display: grid;
     grid-template-rows: auto 1fr auto;
     gap: var(--s-4);
     padding: var(--s-6);
-    background: var(--panel-surface);
-    border: 1px solid var(--panel-border);
-    border-radius: var(--r-sm);
+    color: var(--card-fg);
+    background: var(--card-bg);
+    border-radius: var(--r-xl);
+}
+
+.tone-green {
+    --card-bg: var(--green);
+}
+
+.tone-blue {
+    --card-bg: var(--cobalt);
+}
+
+.tone-stone {
+    --card-bg: var(--stone);
+    --card-fg: var(--text);
+    --card-line: var(--hairline);
 }
 
 .project-card.is-featured {
     grid-column: 1 / -1;
+}
+
+.project-card.has-media {
+    grid-template-rows: auto auto 1fr auto;
+}
+
+.project-media {
+    overflow: hidden;
+    border: 1px solid var(--card-line);
+    border-radius: var(--r-md);
+}
+
+.project-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
 }
 
 .project-card h3 {
@@ -795,15 +871,19 @@ strong {
 
 .card-desc {
     margin-top: var(--s-2);
-    color: color-mix(in srgb, var(--on-dark) 78%, transparent);
+    color: color-mix(in srgb, var(--card-fg) 78%, transparent);
 }
 
 .project-card .points li::marker {
     color: var(--coral-soft);
 }
 
+.tone-stone .points li::marker {
+    color: var(--coral);
+}
+
 .project-card .points li {
-    color: var(--on-dark);
+    color: var(--card-fg);
 }
 
 .card-foot {
@@ -858,6 +938,19 @@ strong {
 
 .more .points {
     margin-top: var(--s-1);
+}
+
+.more::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition: block-size 250ms var(--ease), opacity 200ms var(--ease), content-visibility 250ms allow-discrete;
+}
+
+.more[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+    transition: block-size 350ms var(--ease), opacity 300ms var(--ease) 50ms, content-visibility 350ms allow-discrete;
 }
 
 /* ------------------------------------------------------------
@@ -950,6 +1043,12 @@ strong {
    ------------------------------------------------------------ */
 .skill-rows {
     border-bottom: 1px solid var(--hairline);
+}
+
+.skill-label {
+    font-size: var(--fs-small);
+    font-weight: 500;
+    line-height: 1.5;
 }
 
 .skill-row {
@@ -1182,7 +1281,7 @@ body:has(.resume-modal[open]) {
 .reveal-children>* {
     opacity: 0;
     transform: translateY(12px);
-    transition: opacity 250ms var(--ease), transform 250ms var(--ease);
+    transition: opacity 400ms var(--ease), transform 400ms var(--ease);
 }
 
 .reveal {
@@ -1232,6 +1331,27 @@ body:has(.resume-modal[open]) {
         grid-area: 2 / 1;
         align-content: end;
     }
+
+    /* With a banner on top, the card is banner, then summary beside detail. */
+    .is-featured.has-media {
+        grid-template-rows: auto auto 1fr;
+    }
+
+    .is-featured.has-media .project-media {
+        grid-area: 1 / 1 / 2 / 3;
+    }
+
+    .is-featured.has-media .card-main {
+        grid-area: 2 / 1;
+    }
+
+    .is-featured.has-media .card-detail {
+        grid-area: 2 / 2 / 4 / 3;
+    }
+
+    .is-featured.has-media .card-foot {
+        grid-area: 3 / 1;
+    }
 }
 
 @media (max-width: 1023px) {
@@ -1239,10 +1359,6 @@ body:has(.resume-modal[open]) {
     .nav-extra,
     .header-cta {
         display: none;
-    }
-
-    .panel-green {
-        padding: var(--s-7);
     }
 
     .achievements-grid {
@@ -1344,10 +1460,6 @@ body:has(.resume-modal[open]) {
         aspect-ratio: 4 / 3;
     }
 
-    .panel-green {
-        padding: var(--s-5);
-    }
-
     .project-card {
         padding: var(--s-5);
     }
@@ -1402,6 +1514,89 @@ body:has(.resume-modal[open]) {
         flex-direction: column;
         align-items: flex-start;
         gap: var(--s-2);
+    }
+}
+
+/* ------------------------------------------------------------
+   Stacked project cards (desktop, tall screens, motion allowed).
+   Each card sticks below the header and the next one slides over it.
+   script.js shrinks the cards underneath a little through --p.
+   ------------------------------------------------------------ */
+@media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+    .project-grid {
+        display: flex;
+        flex-direction: column;
+        gap: var(--s-8);
+    }
+
+    .project-grid>.project-card {
+        --stack-top: calc(var(--nav-h) + var(--s-5) + var(--i, 0) * var(--s-7));
+        position: sticky;
+        top: var(--stack-top);
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        grid-template-rows: auto 1fr auto;
+        column-gap: var(--s-7);
+        row-gap: var(--s-4);
+        min-height: 30rem;
+        padding: var(--s-7);
+        transform-origin: 50% 0;
+        will-change: transform;
+    }
+
+    .project-grid>.project-card:nth-child(2) {
+        --i: 1;
+    }
+
+    .project-grid>.project-card:nth-child(3) {
+        --i: 2;
+    }
+
+    .project-grid>.project-card h3 {
+        font-size: var(--fs-card-lg);
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+    }
+
+    .project-grid>.project-card.project-card .card-main {
+        grid-area: main;
+    }
+
+    .project-grid>.project-card.project-card .card-detail {
+        grid-area: detail;
+    }
+
+    .project-grid>.project-card.project-card .card-foot {
+        grid-area: foot;
+    }
+
+    .project-grid>.project-card.project-card .project-media {
+        grid-area: media;
+        align-self: start;
+    }
+
+    /* With a banner: text on the left, banner and links on the right. */
+    .project-grid>.project-card.has-media {
+        grid-template-rows: auto auto auto;
+        grid-template-areas:
+            'main media'
+            'detail media'
+            'detail foot';
+    }
+
+    .project-grid>.project-card.has-media .card-foot {
+        align-self: start;
+    }
+
+    /* AstroBot has no banner, so its bullets take the right column. */
+    .project-grid>.project-card:not(.has-media) {
+        grid-template-rows: 1fr auto;
+        grid-template-areas:
+            'main detail'
+            'foot detail';
+    }
+
+    .project-grid>.project-card:not(.has-media) .card-foot {
+        align-self: end;
     }
 }
 
