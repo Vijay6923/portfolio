@@ -46,7 +46,7 @@
     --fs-lead: 1.125rem;
     --fs-body: 1rem;
     --fs-small: 0.875rem;
-    --fs-micro: 0.75rem;
+    --fs-micro: 0.8125rem;
 
     --s-1: 4px;
     --s-2: 8px;
@@ -1388,58 +1388,8 @@ strong {
 
 @media (max-width: 1023px) {
 
-    .nav-extra,
     .header-cta {
         display: none;
-    }
-
-    .achievements-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .research-row {
-        grid-template-columns: minmax(0, 1fr) auto;
-        grid-template-rows: none;
-        grid-template-areas:
-            'title date'
-            'points points';
-        gap: var(--s-4) var(--s-6);
-    }
-
-    .row-date {
-        text-align: right;
-    }
-
-    .blog-panel {
-        grid-template-columns: 200px minmax(0, 1fr);
-        gap: var(--s-6);
-        padding: var(--s-6);
-    }
-}
-
-@media (max-width: 767px) {
-    .org-logo {
-        width: 48px;
-        height: 48px;
-    }
-
-    .section {
-        padding-block: var(--s-8);
-    }
-
-    .hero {
-        padding-block: var(--s-9) var(--s-8);
-    }
-
-    .section-head,
-    .capabilities,
-    .project-grid,
-    .achievements-grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .section-head {
-        margin-bottom: var(--s-7);
     }
 
     .header-row {
@@ -1467,9 +1417,14 @@ strong {
         flex-direction: column;
         align-items: stretch;
         gap: 0;
-        padding: var(--s-2) var(--s-5) var(--s-5);
+        padding: var(--s-2) var(--s-6) var(--s-5);
         background: var(--canvas);
         border-bottom: 1px solid var(--hairline);
+        /* Short screens (landscape phones): the open menu scrolls instead of running off the bottom. */
+        max-height: calc(100vh - var(--nav-h));
+        max-height: calc(100dvh - var(--nav-h));
+        overflow-y: auto;
+        overscroll-behavior: contain;
     }
 
     .nav-links.is-open {
@@ -1489,6 +1444,66 @@ strong {
 
     .nav-menu-resume .btn {
         width: 100%;
+    }
+
+    .achievements-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* One project per row on tablets: two columns left a short card beside a tall one. */
+    .project-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .research-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: none;
+        grid-template-areas:
+            'title date'
+            'points points';
+        gap: var(--s-4) var(--s-6);
+    }
+
+    .row-date {
+        text-align: right;
+    }
+
+    .blog-panel {
+        grid-template-columns: 200px minmax(0, 1fr);
+        gap: var(--s-6);
+        padding: var(--s-6);
+    }
+}
+
+@media (max-width: 639px) {
+    .nav-links {
+        padding-inline: var(--s-5);
+    }
+}
+
+@media (max-width: 767px) {
+    .org-logo {
+        width: 48px;
+        height: 48px;
+    }
+
+    .section {
+        padding-block: var(--s-8);
+    }
+
+    .hero {
+        padding-block: var(--s-9) var(--s-8);
+    }
+
+    .section-head,
+    .capabilities,
+    .project-grid,
+    .achievements-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .section-head {
+        margin-bottom: var(--s-7);
     }
 
     .hero-media {

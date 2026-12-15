@@ -67,15 +67,33 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     const links = document.getElementById('site-nav');
     if (!btn || !links) return;
 
+    // The menu may not run past the bottom of the screen. The announcement bar sits above the header
+    // at the top of the page, so measure from where the menu actually starts instead of assuming.
+    const fit = () => {
+        if (!links.classList.contains('is-open')) return;
+        links.style.maxHeight = Math.max(160, window.innerHeight - links.getBoundingClientRect().top) + 'px';
+    };
+
     const setOpen = (open) => {
         links.classList.toggle('is-open', open);
         btn.setAttribute('aria-expanded', String(open));
+        if (open) fit(); else links.style.maxHeight = '';
     };
+    window.addEventListener('scroll', fit, { passive: true });
+    window.addEventListener('resize', fit);
 
     btn.addEventListener('click', () => setOpen(!links.classList.contains('is-open')));
     links.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') setOpen(false);
+    });
+    // A tap anywhere outside the open menu closes it.
+    document.addEventListener('click', (e) => {
+        if (links.classList.contains('is-open') && !links.contains(e.target) && !btn.contains(e.target)) setOpen(false);
+    });
+    // Rotating a tablet or widening the window to the desktop layout must not leave the menu state behind.
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+        if (e.matches) setOpen(false);
     });
 })();
 
