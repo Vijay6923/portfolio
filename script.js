@@ -1,4 +1,4 @@
-// Portfolio interactions: theme, announcement bar, mobile menu, active link, copy email, scroll reveal.
+// Portfolio interactions: theme, announcement bar, mobile menu, active link, scroll reveal.
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -120,56 +120,6 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
     update();
-})();
-
-// ---- Copy email: the label confirms the action, then resets ----
-(function copyEmail() {
-    const btn = document.getElementById('copy-email');
-    if (!btn) return;
-    const label = btn.querySelector('.copy-label');
-    const icon = btn.querySelector('use');
-    const status = document.getElementById('copy-status');
-    let timer;
-
-    const show = (ok) => {
-        label.textContent = ok ? 'Copied' : 'Copy failed';
-        icon.setAttribute('href', ok ? '#i-check' : '#i-copy');
-        if (status) status.textContent = ok ? 'Email address copied' : 'Could not copy the email address';
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-            label.textContent = 'Copy email';
-            icon.setAttribute('href', '#i-copy');
-            if (status) status.textContent = '';
-        }, 2200);
-    };
-
-    // For browsers or contexts without the async clipboard API.
-    const fallback = (text) => {
-        const area = document.createElement('textarea');
-        area.value = text;
-        area.setAttribute('readonly', '');
-        area.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
-        document.body.appendChild(area);
-        area.select();
-        let ok = false;
-        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-        area.remove();
-        return ok;
-    };
-
-    btn.addEventListener('click', async () => {
-        const text = btn.dataset.copy;
-        try {
-            if (navigator.clipboard && window.isSecureContext) {
-                await navigator.clipboard.writeText(text);
-                show(true);
-            } else {
-                show(fallback(text));
-            }
-        } catch (e) {
-            show(fallback(text));
-        }
-    });
 })();
 
 // ---- Count-up: the four hero numbers climb to their values once, as the console card appears. ----

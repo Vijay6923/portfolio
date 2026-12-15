@@ -1222,6 +1222,10 @@ strong {
     background: var(--footer-bg);
 }
 
+.footer-cta {
+    text-align: center;
+}
+
 .footer-label {
     color: var(--footer-label);
 }
@@ -1236,6 +1240,7 @@ strong {
 
 .footer-lead {
     max-width: 52ch;
+    margin-inline: auto;
     margin-top: var(--s-5);
     font-size: var(--fs-lead);
     line-height: 1.4;
@@ -1245,6 +1250,7 @@ strong {
 .footer-actions {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: var(--s-3);
     margin-top: var(--s-6);
 }
@@ -1252,8 +1258,32 @@ strong {
 .footer-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 var(--s-5);
+    justify-content: center;
+    align-items: center;
+    gap: var(--s-3) var(--s-4);
     margin-top: var(--s-5);
+}
+
+/* Icon-only social links: solid brand glyphs, no ring, inside a 44px tap target. */
+.social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: var(--text);
+    border-radius: var(--r-sm);
+    transition: opacity 200ms var(--ease), transform 200ms var(--ease);
+}
+
+.social-link .icon {
+    width: 28px;
+    height: 28px;
+}
+
+.social-link:hover {
+    opacity: 0.65;
+    transform: translateY(-2px);
 }
 
 .footer-bar {
