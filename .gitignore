@@ -1,0 +1,7 @@
+# Local only: not part of the website
+ui/
+cohere/
+.claude/
+.agents/
+skills-lock.json
+.DS_Store

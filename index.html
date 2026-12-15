@@ -6,188 +6,371 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vijay Kumar | AI & Data Science Engineer</title>
     <meta name="description"
-        content="Portfolio of Vijay Kumar, an AI & Data Science Engineer specializing in Scalable AI Systems and LLM Engineering.">
-    <meta name="theme-color" content="#1e2733">
-    <link rel="icon"
-        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f7a'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='white'%3EVK%3C/text%3E%3C/svg%3E">
+        content="Portfolio of Vijay Kumar, a Data Science and AI student at IIT Guwahati who builds LLM systems: long context, retrieval quality and fewer made-up answers.">
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0E0E12" media="(prefers-color-scheme: dark)">
+
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Vijay Kumar | AI &amp; Data Science Engineer">
+    <meta property="og:title" content="Vijay Kumar | AI & Data Science Engineer">
     <meta property="og:description"
-        content="AI engineer and Data Science student at IIT Guwahati, working on long context, retrieval quality and hallucinations in LLM systems.">
-    <meta name="twitter:card" content="summary">
+        content="Data Science and AI student at IIT Guwahati building LLM systems. Projects, experience and writing.">
+    <!-- Replace with the full https:// address of the image once the site has a domain; crawlers need an absolute URL. -->
+    <meta property="og:image" content="assets/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2317171C'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' text-anchor='middle' fill='white'%3EVK%3C/text%3E%3C/svg%3E">
+
+    <!-- Sets the theme and the announcement state before the page paints, so nothing flashes. -->
+    <script>
+        (function () {
+            var d = document.documentElement, t = null;
+            d.classList.add('js');
+            try { t = localStorage.getItem('theme'); } catch (e) { }
+            if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            d.setAttribute('data-theme', t);
+            try { if (sessionStorage.getItem('announce') === 'off') d.classList.add('announce-off'); } catch (e) { }
+        })();
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500..700;1,6..72,400..500&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@400;500&display=swap"
         rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=cohere1">
 </head>
 
 <body>
     <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-<symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></symbol>
 <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /></symbol>
+<symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></symbol>
 <symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /></symbol>
-<symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /></symbol>
-<symbol id="i-brain-circuit" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" /> <path d="M9 13a4.5 4.5 0 0 0 3-4" /> <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5" /> <path d="M3.477 10.896a4 4 0 0 1 .585-.396" /> <path d="M6 18a4 4 0 0 1-1.967-.516" /> <path d="M12 13h4" /> <path d="M12 18h6a2 2 0 0 1 2 2v1" /> <path d="M12 8h8" /> <path d="M16 8V5a2 2 0 0 1 2-2" /> <circle cx="16" cy="13" r=".5" /> <circle cx="18" cy="3" r=".5" /> <circle cx="20" cy="21" r=".5" /> <circle cx="20" cy="8" r=".5" /></symbol>
-<symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></symbol>
-<symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" /></symbol>
-<symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol>
-<symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /> <path d="M9 18c-4.51 2-5-2-7-2" /></symbol>
-<symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol>
-<symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /> <rect width="4" height="12" x="2" y="9" /> <circle cx="4" cy="4" r="2" /></symbol>
-<symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol>
-<symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
-<symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /></symbol>
-<symbol id="i-messages-square" viewBox="0 0 24 24"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z" /> <path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1" /></symbol>
-<symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" /> <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" /> <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" /> <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /></symbol>
-<symbol id="i-satellite" viewBox="0 0 24 24"><path d="M13 7 9 3 5 7l4 4" /> <path d="m17 11 4 4-4 4-4-4" /> <path d="m8 12 4 4 6-6-4-4Z" /> <path d="m16 8 3-3" /> <path d="M9 21a6 6 0 0 0-6-6" /></symbol>
-<symbol id="i-table" viewBox="0 0 24 24"><path d="M12 3v18" /> <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M3 9h18" /> <path d="M3 15h18" /></symbol>
-<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
-<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />  <path d="M4 22h16" />  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" /></symbol>
-<symbol id="i-code-xml" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4" />  <path d="m6 8-4 4 4 4" />  <path d="m14.5 4-5 16" /></symbol>
-<symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
 <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="i-code-xml" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4" />  <path d="m6 8-4 4 4 4" />  <path d="m14.5 4-5 16" /></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" /></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />  <path d="M4 22h16" />  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
 </svg>
 
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-header">
-        <div class="wrap header-row">
+    <div class="announce" id="announce">
+        <p>Open to internships and AI engineering roles. <a href="mailto:kumarviju2468@gmail.com">Email me</a></p>
+        <button type="button" class="announce-close" id="announce-close" aria-label="Dismiss announcement"><svg
+                class="icon" aria-hidden="true"><use href="#i-x" /></svg></button>
+    </div>
+
+    <header class="site-header" id="site-header">
+        <div class="container header-row">
             <a href="#home" class="brand">Vijay Kumar</a>
-            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
-                <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>Menu
-            </button>
-            <nav aria-label="Primary">
+            <nav class="primary-nav" aria-label="Primary">
                 <ul class="nav-links" id="site-nav">
                     <li><a href="#about">About</a></li>
-                    <li><a href="#experience">Experience</a></li>
                     <li><a href="#projects">Projects</a></li>
-                    <li><a href="#writing">Writing</a></li>
-                    <li><a href="#skills">Skills</a></li>
-                    <li><a href="#recognition">Recognition</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#achievements">Achievements</a></li>
+                    <li class="nav-extra"><a href="#education">Education</a></li>
+                    <li class="nav-extra"><a href="#skills">Skills</a></li>
+                    <li><a href="#blog">Blog</a></li>
                     <li><a href="#contact">Contact</a></li>
-                    <li><a class="nav-resume" href="assets/VijayKumar.pdf" target="_blank" rel="noopener"
-                            data-resume-open>Resume</a></li>
+                    <li class="nav-menu-resume"><a class="btn btn-primary btn-sm nav-resume" href="assets/VijayKumar.pdf"
+                            target="_blank" rel="noopener" data-resume-open>Resume</a></li>
                 </ul>
             </nav>
+            <div class="header-tools">
+                <a class="btn btn-primary btn-sm nav-resume header-cta" href="assets/VijayKumar.pdf" target="_blank"
+                    rel="noopener" data-resume-open>Resume</a>
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+                    <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon" /></svg>
+                    <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun" /></svg>
+                </button>
+                <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+                    <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>Menu
+                </button>
+            </div>
         </div>
     </header>
 
     <main id="main">
         <!-- Hero -->
-        <section id="home" class="hero band-slate">
-            <div class="wrap hero-inner">
-                <div class="hero-text">
+        <section id="home" class="hero">
+            <div class="container">
+                <div class="hero-copy">
                     <h1>Vijay Kumar</h1>
-                    <p class="hero-role">AI engineer and Data Science student at IIT Guwahati.</p>
-                    <p class="hero-bio">I build language-model systems and care about what happens after the demo:
-                        long context, retrieval quality and hallucinations.</p>
-
+                    <p class="hero-role">Data Science and AI student at IIT Guwahati, building LLM systems.</p>
+                    <p class="hero-intro">I build AI systems that keep working after the demo: long context, better
+                        retrieval and fewer made-up answers. Most recently, I was an AI engineer intern at Tattva
+                        Edtech.</p>
                     <div class="hero-actions">
-                        <a class="btn btn-solid" href="mailto:kumarviju2468@gmail.com">
-                            <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>Email me</a>
-                        <a class="btn btn-outline" href="assets/VijayKumar.pdf" target="_blank" rel="noopener"
-                            data-resume-open>
-                            <svg class="icon" aria-hidden="true"><use href="#i-file-text" /></svg>View resume</a>
+                        <a class="btn btn-primary" href="#projects">View projects</a>
+                        <a class="text-link" href="assets/VijayKumar.pdf" target="_blank" rel="noopener"
+                            data-resume-open>View resume</a>
                     </div>
+                </div>
 
-                    <ul class="hero-facts">
-                        <li><svg class="icon" aria-hidden="true"><use href="#i-graduation-cap" /></svg>IIT Guwahati,
-                            class of 2027</li>
-                        <li><svg class="icon" aria-hidden="true"><use href="#i-briefcase" /></svg>Most recently: AI
-                            engineer intern at Tattva Edtech</li>
-                        <li><svg class="icon" aria-hidden="true"><use href="#i-map-pin" /></svg>Guwahati, India</li>
-                    </ul>
+                <div class="hero-media">
+                    <div class="console-card">
+                        <div class="console-head">
+                            <span class="mono-label">Selected results</span>
+                            <span class="status-chip"><span class="status-dot" aria-hidden="true"></span>Open to
+                                internships</span>
+                        </div>
+                        <ul class="console-list">
+                            <li>
+                                <div>
+                                    <p class="console-name">ContextShift</p>
+                                    <p class="console-note">Dependencies retained by pinning, versus 25.5% for the Recency
+                                        baseline</p>
+                                </div>
+                                <span class="metric">40%</span>
+                            </li>
+                            <li>
+                                <div>
+                                    <p class="console-name">GeoSR-4</p>
+                                    <p class="console-note">PSNR on held-out pairs, versus 14.07 dB for bicubic</p>
+                                </div>
+                                <span class="metric">16.9 dB</span>
+                            </li>
+                            <li>
+                                <div>
+                                    <p class="console-name">Kaika AI</p>
+                                    <p class="console-note">Lower hallucination rate after adding guardrails</p>
+                                </div>
+                                <span class="metric">&minus;40%</span>
+                            </li>
+                            <li>
+                                <div>
+                                    <p class="console-name">Just Learn Just Rojgar</p>
+                                    <p class="console-note">Lower RAG latency from pipeline optimizations and caching</p>
+                                </div>
+                                <span class="metric">&minus;30%</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <figure class="photo-card">
+                        <img src="assets/profile.webp" width="376" height="420" alt="Portrait of Vijay Kumar">
+                    </figure>
                 </div>
             </div>
         </section>
 
         <!-- About -->
         <section id="about" class="section">
-            <div class="wrap about-grid">
-                <div class="about-left">
-                    <h2 class="about-lead">I like building AI that keeps working after the demo.</h2>
-                    <p class="about-intro">I&rsquo;m a Data Science and AI student at IIT Guwahati. I work with machine
-                    learning and large language models, and I learn the most by building: apps, fine-tuned models and
-                    competitive programming.</p>
-                    <div class="edu">
-                        <span class="edu-icon"><svg class="icon" aria-hidden="true"><use
-                                    href="#i-graduation-cap" /></svg></span>
-                        <div>
-                            <h3>Indian Institute of Technology Guwahati</h3>
-                            <p>Bachelor's in Data Science &amp; Artificial Intelligence, 2023 to 2027. Currently
-                                enrolled, CPI 7.42.</p>
-                        </div>
-                    </div>
+            <div class="container">
+                <div class="section-head">
+                    <h2 class="section-title">About</h2>
+                    <p class="section-lead">I&rsquo;m a Data Science and AI student at IIT Guwahati. I work with machine
+                        learning and large language models, and I learn the most by building: apps, fine-tuned models
+                        and competitive programming.</p>
                 </div>
-                <ul class="problems">
-                    <li>
-                        <p class="problem">Chats forget things.</p>
-                        <p class="answer">I built <a href="#projects">ContextShift</a>, an open-source tool that decides
-                            what a chat should keep.</p>
-                    </li>
-                    <li>
-                        <p class="problem">Models make things up.</p>
-                        <p class="answer">At Kaika AI, I added guardrails and cut hallucinations by <strong>40%</strong>.
-                        </p>
-                    </li>
-                    <li>
-                        <p class="problem">Systems get slow.</p>
-                        <p class="answer">At Just Learn Just Rojgar, I cut RAG latency by <strong>30%</strong>.</p>
-                    </li>
+                <div class="capabilities">
+                    <article class="capability">
+                        <h3>Chats forget things.</h3>
+                        <p>I built ContextShift, an open-source tool that decides what a chat should keep.</p>
+                        <a class="text-link" href="#projects">See the project</a>
+                    </article>
+                    <article class="capability">
+                        <h3>Models make things up.</h3>
+                        <p>At Kaika AI, I added guardrails and cut hallucinations by 40%.</p>
+                        <a class="text-link" href="#experience">See the experience</a>
+                    </article>
+                    <article class="capability">
+                        <h3>Systems get slow.</h3>
+                        <p>At Just Learn Just Rojgar, I cut RAG latency by 30%.</p>
+                        <a class="text-link" href="#experience">See the experience</a>
+                    </article>
+                </div>
+                <ul class="pills about-pills" aria-label="Main tools">
+                    <li>Python</li>
+                    <li>PyTorch</li>
+                    <li>LLMs</li>
+                    <li>RAG</li>
+                    <li>LangChain</li>
+                    <li>Docker</li>
                 </ul>
             </div>
         </section>
 
+        <!-- Projects -->
+        <section id="projects" class="section section-panel">
+            <div class="container">
+                <div class="panel-green on-dark">
+                    <div class="section-head">
+                        <h2 class="section-title">Projects</h2>
+                    </div>
+                    <div class="project-grid">
+                        <article class="project-card is-featured">
+                            <div class="card-main">
+                                <h3>ContextShift</h3>
+                                <p class="card-desc">Open-source framework for intelligent context management in
+                                    long-running LLM conversations.</p>
+                            </div>
+                            <div class="card-detail">
+                                <ul class="points">
+                                    <li>Built a pluggable framework with <strong>4</strong> interchangeable context
+                                        strategies and <strong>432</strong> unit tests.</li>
+                                    <li>Benchmarked <strong>49</strong> conversations and <strong>55</strong> probes to
+                                        measure how well each strategy retains context-dependent information.</li>
+                                    <li>Pinning key messages retained <strong>40%</strong> of dependencies, compared to
+                                        25.5% for the Recency baseline.</li>
+                                </ul>
+                                <details class="more">
+                                    <summary><span class="when-closed">Show 2 more details</span><span
+                                            class="when-open">Show fewer details</span><svg class="icon"
+                                            aria-hidden="true"><use href="#i-chevron-down" /></svg></summary>
+                                    <ul class="points">
+                                        <li>Found a <strong>27.8%</strong> tokenizer error against tiktoken, which led to
+                                            adopting exact tokenizers.</li>
+                                        <li>Modular architecture: Context Builder, Token Manager, Summarizer, and Memory
+                                            Manager as separable, testable components.</li>
+                                    </ul>
+                                </details>
+                            </div>
+                            <div class="card-foot">
+                                <ul class="pills pills-dark" aria-label="Technologies">
+                                    <li>Python</li>
+                                    <li>Flask</li>
+                                    <li>SQLite</li>
+                                    <li>Groq API</li>
+                                </ul>
+                                <p class="card-links">
+                                    <a class="btn btn-light btn-sm" href="https://context-shift.vercel.app"
+                                        target="_blank" rel="noopener">Live demo<svg class="icon" aria-hidden="true"><use
+                                                href="#i-arrow-up-right" /></svg></a>
+                                    <a class="text-link" href="https://github.com/Vijay6923/ContextShift"
+                                        target="_blank" rel="noopener">Source code</a>
+                                    <a class="text-link"
+                                        href="https://labscommunity.cohere.com/blog/2026/big-context-windows-are-not-memory/"
+                                        target="_blank" rel="noopener">Blog post</a>
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="project-card">
+                            <div class="card-main">
+                                <h3>GeoSR-4</h3>
+                                <p class="card-desc">AI super-resolution for satellite imagery, built for Smart India
+                                    Hackathon 2026 (NTRO, problem statement 26142).</p>
+                            </div>
+                            <div class="card-detail">
+                                <ul class="points">
+                                    <li>Built a 0.68M-parameter SwinIR-style Transformer from scratch in PyTorch,
+                                        trained on <strong>2,283</strong> satellite image pairs.</li>
+                                    <li>Reached <strong>16.9 dB</strong> PSNR and <strong>0.43</strong> SSIM on 279
+                                        held-out pairs, versus 14.07 dB and 0.385 for bicubic.</li>
+                                    <li>Cut spectral angle error from 17.6&deg; to <strong>11.6&deg;</strong> using
+                                        tiled inference and confidence-based model fusion.</li>
+                                </ul>
+                                <details class="more">
+                                    <summary><span class="when-closed">Show 2 more details</span><span
+                                            class="when-open">Show fewer details</span><svg class="icon"
+                                            aria-hidden="true"><use href="#i-chevron-down" /></svg></summary>
+                                    <ul class="points">
+                                        <li>Ran perceptual-loss ablations (VGG, DINOv2, DINOv3-sat). DINOv3 cut spectral
+                                            angle error from 12.07&deg; to 11.19&deg;.</li>
+                                        <li>Full-stack dashboard: upload a 4-band GeoTIFF to get the super-resolved
+                                            result, plus NDVI, urban analysis and change detection.</li>
+                                    </ul>
+                                </details>
+                            </div>
+                            <div class="card-foot">
+                                <ul class="pills pills-dark" aria-label="Technologies">
+                                    <li>Python</li>
+                                    <li>PyTorch</li>
+                                    <li>SwinIR</li>
+                                    <li>FastAPI</li>
+                                    <li>React</li>
+                                    <li>TypeScript</li>
+                                    <li>Docker</li>
+                                </ul>
+                                <p class="card-links">
+                                    <a class="text-link" href="https://github.com/Vijay6923/GeoSR-4" target="_blank"
+                                        rel="noopener">Source code</a>
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="project-card">
+                            <div class="card-main">
+                                <h3>AstroBot</h3>
+                                <p class="card-desc">AI-powered space and weather assistant.</p>
+                            </div>
+                            <div class="card-detail">
+                                <ul class="points">
+                                    <li>Implemented async crawlers processing <strong>1000+</strong> ISRO/MOSDAC pages
+                                        into a FAISS vector database.</li>
+                                    <li>Integrated weather APIs with geocoding and a custom intent classification
+                                        system.</li>
+                                    <li>Built a responsive frontend with voice input, session management, and PDF
+                                        export, cutting response latency by <strong>40%</strong>.</li>
+                                </ul>
+                            </div>
+                            <div class="card-foot">
+                                <ul class="pills pills-dark" aria-label="Technologies">
+                                    <li>Python</li>
+                                    <li>Flask</li>
+                                    <li>LangChain</li>
+                                    <li>Groq API</li>
+                                </ul>
+                                <p class="card-links">
+                                    <a class="text-link" href="https://github.com/Vijay6923/AstroBot" target="_blank"
+                                        rel="noopener">Source code</a>
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Experience -->
-        <section id="experience" class="section band-mist">
-            <div class="wrap">
-                <h2 class="section-title">Experience</h2>
-                <div class="timeline">
-                    <article class="tl-item">
-                        <div class="tl-head">
-                            <p class="tl-when">June 2026 to Oct 2026</p>
-                        <h3>Tattva Edtech</h3>
-                        <p class="tl-role">AI Engineer Intern</p>
+        <section id="experience" class="section">
+            <div class="container">
+                <div class="section-head">
+                    <h2 class="section-title">Experience</h2>
+                </div>
+                <div class="research-list">
+                    <article class="research-row">
+                        <div class="row-title">
+                            <h3>AI Engineer Intern</h3>
+                            <p class="row-org">Tattva Edtech</p>
                         </div>
-                        <div class="tl-body">
                         <ul class="points">
                             <li>Built AI-powered features for a UPSC-prep platform: automatic syllabus mapping,
                                 relevance detection, and AI-generated summaries.</li>
                             <li>Designed REST APIs and analytics infrastructure with FastAPI, MongoDB, and GA4.</li>
-                            <li>Developed React/TypeScript interfaces for AI analysis panels and feedback systems.
-                            </li>
+                            <li>Developed React/TypeScript interfaces for AI analysis panels and feedback systems.</li>
                         </ul>
-                        </div>
+                        <p class="row-date mono-label">June 2026 to Oct 2026</p>
                     </article>
-                    <article class="tl-item">
-                        <div class="tl-head">
-                            <p class="tl-when">May 2026 to June 2026</p>
-                        <h3>Just Learn Just Rojgar Solutions</h3>
-                        <p class="tl-role">AI Engineer Intern, Noida</p>
+                    <article class="research-row">
+                        <div class="row-title">
+                            <h3>AI Engineer Intern</h3>
+                            <p class="row-org">Just Learn Just Rojgar Solutions, Noida</p>
                         </div>
-                        <div class="tl-body">
                         <ul class="points">
                             <li>Cut RAG latency by <strong>30%</strong> via retrieval pipeline optimizations and
                                 embedding caching in production.</li>
-                            <li>Improved retrieval score by <strong>35%</strong> through better chunking and
-                                reranking of retrieved documents.</li>
+                            <li>Improved retrieval score by <strong>35%</strong> through better chunking and reranking
+                                of retrieved documents.</li>
                             <li>Added persistent memory to the conversational AI system, enabling context retention
                                 across sessions.</li>
                         </ul>
-                        </div>
+                        <p class="row-date mono-label">May 2026 to June 2026</p>
                     </article>
-                    <article class="tl-item">
-                        <div class="tl-head">
-                            <p class="tl-when">Feb 2026 to May 2026</p>
-                        <h3>Kaika AI</h3>
-                        <p class="tl-role">Data Science Intern, Remote, Japan</p>
+                    <article class="research-row">
+                        <div class="row-title">
+                            <h3>Data Science Intern</h3>
+                            <p class="row-org">Kaika AI, Remote, Japan</p>
                         </div>
-                        <div class="tl-body">
                         <ul class="points">
                             <li>Designed a weighted scoring framework evaluating purpose, passion, and skill
                                 dimensions, improving assessment consistency by <strong>25%</strong>.</li>
@@ -196,383 +379,247 @@
                             <li>Created evaluation pipelines to track guardrail effectiveness and model behavior over
                                 time.</li>
                         </ul>
-                        </div>
+                        <p class="row-date mono-label">Feb 2026 to May 2026</p>
                     </article>
-                    <article class="tl-item">
-                        <div class="tl-head">
-                            <p class="tl-when">Ongoing</p>
-                            <h3>Cohere Labs Open Science</h3>
-                            <p class="tl-role">Community member</p>
+                    <article class="research-row">
+                        <div class="row-title">
+                            <h3>Community member</h3>
+                            <p class="row-org">Cohere Labs Open Science</p>
                         </div>
-                        <div class="tl-body">
-                            <ul class="points">
-                                <li>Participate in the community's ongoing open-source AI and LLM research work.</li>
-                                <li>Wrote a technical blog post for the community: <a
-                                        href="https://labscommunity.cohere.com/blog/2026/big-context-windows-are-not-memory/"
-                                        target="_blank" rel="noopener">Big Context Windows Are Not Memory</a>.</li>
-                                <li>Open-sourced the <a href="https://github.com/Vijay6923/ContextShift" target="_blank"
-                                        rel="noopener">ContextShift</a> project.</li>
-                            </ul>
-                        </div>
-                    </article>
-                    <article class="tl-item">
-                        <div class="tl-head">
-                            <p class="tl-when">Ongoing</p>
-                        <h3>NeuralMinds</h3>
-                        <p class="tl-role">YouTube content creator (AI/ML)</p>
-                        </div>
-                        <div class="tl-body">
                         <ul class="points">
-                            <li>Creating educational content on AI and Machine Learning.</li>
-                            <li>Building a community of 200+ learners.</li>
+                            <li>Participate in the community&rsquo;s ongoing open-source AI and LLM research work.</li>
+                            <li>Wrote a technical blog post for the community: <a
+                                    href="https://labscommunity.cohere.com/blog/2026/big-context-windows-are-not-memory/"
+                                    target="_blank" rel="noopener">Big Context Windows Are Not Memory</a>.</li>
+                            <li>Open-sourced the <a href="https://github.com/Vijay6923/ContextShift" target="_blank"
+                                    rel="noopener">ContextShift</a> project.</li>
                         </ul>
-                        <a href="https://www.youtube.com/@NeuralMinds3" target="_blank" rel="noopener"
-                            class="textlink">Watch on YouTube<svg class="icon icon-end" aria-hidden="true"><use
-                                    href="#i-arrow-up-right" /></svg></a>
+                        <p class="row-date mono-label">Ongoing</p>
+                    </article>
+                    <article class="research-row">
+                        <div class="row-title">
+                            <h3>YouTube content creator (AI/ML)</h3>
+                            <p class="row-org">NeuralMinds</p>
                         </div>
+                        <div>
+                            <ul class="points">
+                                <li>Creating educational content on AI and Machine Learning.</li>
+                                <li>Building a community of <strong>200+</strong> learners.</li>
+                            </ul>
+                            <p class="row-link"><a class="text-link" href="https://www.youtube.com/@NeuralMinds3"
+                                    target="_blank" rel="noopener">Watch on YouTube</a></p>
+                        </div>
+                        <p class="row-date mono-label">Ongoing</p>
                     </article>
                 </div>
             </div>
         </section>
 
-        <!-- Projects -->
-        <section id="projects" class="section band-slate">
-            <div class="wrap">
-                <h2 class="section-title">Projects</h2>
-
-                <article class="project">
-                    <header class="project-head">
-                        <span class="project-icon"><svg class="icon" aria-hidden="true"><use
-                                    href="#i-messages-square" /></svg></span>
-                        <div>
-                            <h3>ContextShift</h3>
-                            <p class="project-sub">Open-source framework for intelligent context management in
-                                long-running LLM conversations</p>
-                        </div>
-                    </header>
-                    <div class="project-cols">
-                        <div>
-                            <ul class="points">
-                                    <li>Built a pluggable framework with <strong>4</strong> interchangeable context
-                                    strategies and <strong>432</strong> unit tests.</li>
-                                    <li>Benchmarked <strong>49</strong> conversations and <strong>55</strong> probes to
-                                    measure how well each strategy retains context-dependent information.</li>
-                                    <li>Pinning key messages retained <strong>40%</strong> of dependencies, compared to
-                                    25.5% for the Recency baseline.</li>
-                                </ul>
-                                <details class="more">
-                                    <summary><span class="when-closed">Show 2 more details</span><span class="when-open">Show fewer details</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down" /></svg></summary>
-                                    <ul class="points">
-                                        <li>Found a <strong>27.8%</strong> tokenizer error against tiktoken, which led to
-                                    adopting exact tokenizers.</li>
-                                        <li>Modular architecture: Context Builder, Token Manager, Summarizer, and Memory
-                                    Manager as separable, testable components.</li>
-                                    </ul>
-                                </details>
-                            <p class="tech"><strong>Built with</strong> Python, Flask, SQLite, Groq API</p>
-                            <p class="project-links">
-                                <a class="textlink" href="https://context-shift.vercel.app" target="_blank"
-                                    rel="noopener">Try the live demo<svg class="icon icon-end"
-                                        aria-hidden="true"><use href="#i-arrow-up-right" /></svg></a>
-                                <a class="textlink" href="https://github.com/Vijay6923/ContextShift" target="_blank"
-                                    rel="noopener"><svg class="icon" aria-hidden="true"><use
-                                            href="#i-github" /></svg>View on GitHub</a>
-                                <a class="textlink"
-                                    href="https://labscommunity.cohere.com/blog/2026/big-context-windows-are-not-memory/"
-                                    target="_blank" rel="noopener">Read the Cohere Labs blog post<svg
-                                        class="icon icon-end" aria-hidden="true"><use
-                                            href="#i-arrow-up-right" /></svg></a>
-                            </p>
-                        </div>
-                        <ul class="figures">
-                            <li><span class="fig">40%</span><span class="fig-cap">of dependencies retained by pinning,
-                                    versus 25.5% for the Recency baseline</span></li>
-                            <li><span class="fig">432</span><span class="fig-cap">unit tests across 4 interchangeable
-                                    context strategies</span></li>
-                            <li><span class="fig">27.8%</span><span class="fig-cap">tokenizer error found against
-                                    tiktoken</span></li>
-                        </ul>
-                    </div>
-                </article>
-
-                <article class="project">
-                    <header class="project-head">
-                        <span class="project-icon"><svg class="icon" aria-hidden="true"><use
-                                    href="#i-satellite" /></svg></span>
-                        <div>
-                            <h3>GeoSR-4</h3>
-                            <p class="project-sub">AI super-resolution for satellite imagery, built for Smart India
-                                Hackathon 2026 (NTRO, problem statement 26142)</p>
-                        </div>
-                    </header>
-                    <div class="project-cols">
-                        <div>
-                            <ul class="points">
-                                    <li>Built a 0.68M-parameter SwinIR-style Transformer from scratch in PyTorch, trained
-                                    on <strong>2,283</strong> satellite image pairs.</li>
-                                    <li>Reached <strong>16.9 dB</strong> PSNR and <strong>0.43</strong> SSIM on 279
-                                    held-out pairs, versus 14.07 dB and 0.385 for bicubic.</li>
-                                    <li>Cut spectral angle error from 17.6&deg; to <strong>11.6&deg;</strong> using tiled
-                                    inference and confidence-based model fusion.</li>
-                                </ul>
-                                <details class="more">
-                                    <summary><span class="when-closed">Show 2 more details</span><span class="when-open">Show fewer details</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down" /></svg></summary>
-                                    <ul class="points">
-                                        <li>Ran perceptual-loss ablations (VGG, DINOv2, DINOv3-sat). DINOv3 cut spectral
-                                    angle error from 12.07&deg; to 11.19&deg;.</li>
-                                        <li>Full-stack dashboard: upload a 4-band GeoTIFF to get the super-resolved result,
-                                    plus NDVI, urban analysis and change detection.</li>
-                                    </ul>
-                                </details>
-                            <p class="tech"><strong>Built with</strong> Python, PyTorch, SwinIR, FastAPI, React,
-                                TypeScript, Docker</p>
-                            <p class="project-links">
-                                <a class="textlink" href="https://github.com/Vijay6923/GeoSR-4" target="_blank"
-                                    rel="noopener"><svg class="icon" aria-hidden="true"><use
-                                            href="#i-github" /></svg>View on GitHub</a>
-                            </p>
-                        </div>
-                        <ul class="figures">
-                            <li><span class="fig">16.9 dB</span><span class="fig-cap">PSNR on held-out pairs, versus
-                                    14.07 dB for bicubic</span></li>
-                            <li><span class="fig">0.43</span><span class="fig-cap">SSIM, versus 0.385 for
-                                    bicubic</span></li>
-                            <li><span class="fig">11.6&deg;</span><span class="fig-cap">spectral angle error, down
-                                    from 17.6&deg;</span></li>
-                        </ul>
-                    </div>
-                </article>
-
-                <article class="project">
-                    <header class="project-head">
-                        <span class="project-icon"><svg class="icon" aria-hidden="true"><use
-                                    href="#i-rocket" /></svg></span>
-                        <div>
-                            <h3>AstroBot</h3>
-                            <p class="project-sub">AI-powered space and weather assistant</p>
-                        </div>
-                    </header>
-                    <div class="project-cols">
-                        <div>
-                            <ul class="points">
-                                <li>Implemented async crawlers processing 1000+ ISRO/MOSDAC pages into a FAISS vector
-                                    database.</li>
-                                <li>Integrated weather APIs with geocoding and a custom intent classification system.
-                                </li>
-                                <li>Built a responsive frontend with voice input, session management, and PDF export,
-                                    cutting response latency by 40%.</li>
-                            </ul>
-                            <p class="tech"><strong>Built with</strong> Python, Flask, LangChain, Groq API</p>
-                            <p class="project-links">
-                                <a class="textlink" href="https://github.com/Vijay6923/AstroBot" target="_blank"
-                                    rel="noopener"><svg class="icon" aria-hidden="true"><use
-                                            href="#i-github" /></svg>View on GitHub</a>
-                            </p>
-                        </div>
-                        <ul class="figures">
-                            <li><span class="fig">1000+</span><span class="fig-cap">ISRO/MOSDAC pages crawled into a
-                                    FAISS vector database</span></li>
-                            <li><span class="fig">40%</span><span class="fig-cap">lower response latency</span></li>
-                        </ul>
-                    </div>
-                </article>
-
-                <!-- Disabled for now. Remove these comment markers to show this project again.
-                <article class="project">
-                    <header class="project-head">
-                        <span class="project-icon"><svg class="icon" aria-hidden="true"><use
-                                    href="#i-bot" /></svg></span>
-                        <div>
-                            <h3>Real-time face recognition system</h3>
-                            <p class="project-sub">Computer vision application</p>
-                        </div>
-                    </header>
-                    <div class="project-cols">
-                        <div>
-                            <ul class="points">
-                                <li>Built real-time face detection using Haar Cascades.</li>
-                                <li>Integrated CNN-based recognition for 50+ users (85% accuracy).</li>
-                                <li>Improved low-light performance by 15% using histogram equalization.</li>
-                            </ul>
-                            <p class="tech"><strong>Built with</strong> Python, OpenCV, Flask</p>
-                        </div>
-                    </div>
-                </article>
-                -->
+        <!-- Achievements -->
+        <section id="achievements" class="section">
+            <div class="container">
+                <div class="section-head">
+                    <h2 class="section-title">Achievements</h2>
+                </div>
+                <ul class="achievements-grid">
+                    <li class="stone-card">
+                        <svg class="icon icon-lg" aria-hidden="true"><use href="#i-award" /></svg>
+                        <h3>Cohere Labs ML Summer School</h3>
+                        <p class="stone-desc">Certificate on LLMs, agentic AI, evaluation and reinforcement learning.</p>
+                        <p class="stone-year mono-label">2026</p>
+                    </li>
+                    <li class="stone-card">
+                        <svg class="icon icon-lg" aria-hidden="true"><use href="#i-code-xml" /></svg>
+                        <h3>Codeforces Pupil</h3>
+                        <p class="stone-desc">Max rating 1272.</p>
+                        <p class="stone-year mono-label">2026</p>
+                    </li>
+                    <li class="stone-card">
+                        <svg class="icon icon-lg" aria-hidden="true"><use href="#i-code-xml" /></svg>
+                        <h3>CodeChef 2 star</h3>
+                        <p class="stone-desc">Rating 1476.</p>
+                        <p class="stone-year mono-label">2025</p>
+                    </li>
+                    <li class="stone-card">
+                        <svg class="icon icon-lg" aria-hidden="true"><use href="#i-award" /></svg>
+                        <h3>ISRO Bharatiya Antariksh Hackathon</h3>
+                        <p class="stone-desc">Certificate from Hack2skill. Skills: RAG.</p>
+                        <p class="stone-year mono-label">2025</p>
+                    </li>
+                    <li class="stone-card">
+                        <svg class="icon icon-lg" aria-hidden="true"><use href="#i-award" /></svg>
+                        <h3>HackerRank SQL</h3>
+                        <p class="stone-desc">3-star certification.</p>
+                        <p class="stone-year mono-label">2025</p>
+                    </li>
+                    <li class="stone-card">
+                        <svg class="icon icon-lg" aria-hidden="true"><use href="#i-trophy" /></svg>
+                        <h3>Trylitics&rsquo;24 Data Science Hackathon</h3>
+                        <p class="stone-desc">Rank 212, IIM Calcutta.</p>
+                        <p class="stone-year mono-label">2024</p>
+                    </li>
+                    <li class="stone-card">
+                        <svg class="icon icon-lg" aria-hidden="true"><use href="#i-trophy" /></svg>
+                        <h3>All India Placement Aptitude Test</h3>
+                        <p class="stone-desc">Rank 391, IIT Kharagpur. Certificate from Unstop.</p>
+                        <p class="stone-year mono-label">2024</p>
+                    </li>
+                    <li class="stone-card">
+                        <svg class="icon icon-lg" aria-hidden="true"><use href="#i-trophy" /></svg>
+                        <h3>JEE Mains</h3>
+                        <p class="stone-desc">98th percentile.</p>
+                        <p class="stone-year mono-label">2023</p>
+                    </li>
+                    <li class="stone-card">
+                        <svg class="icon icon-lg" aria-hidden="true"><use href="#i-trophy" /></svg>
+                        <h3>IAT admission test</h3>
+                        <p class="stone-desc">Cleared.</p>
+                        <p class="stone-year mono-label">2023</p>
+                    </li>
+                </ul>
             </div>
         </section>
 
-        <!-- Writing -->
-        <section id="writing" class="section">
-            <div class="wrap">
-                <h2 class="section-title">Writing</h2>
-                <article class="feature">
-                    <div class="feature-text">
-                        <blockquote class="pull">
-                            <p>&ldquo;Long-term memory for LLMs isn&rsquo;t a bigger window&mdash;it&rsquo;s something
-                                you build on top of it, like summarizing or pruning what&rsquo;s no longer
-                                useful.&rdquo;</p>
-                        </blockquote>
-                        <h3 class="feature-title"><a href="https://labscommunity.cohere.com/blog/2026/big-context-windows-are-not-memory/" target="_blank"
-                                rel="noopener">Big Context Windows Are Not Memory: What I Learned When My Chats Kept
-                                Dying</a></h3>
-                        <p class="feature-meta">Cohere Labs community blog, 2026. The thinking behind ContextShift.</p>
-                        <div class="feature-actions">
-                            <a class="btn btn-solid" href="https://labscommunity.cohere.com/blog/2026/big-context-windows-are-not-memory/" target="_blank" rel="noopener">Read the blog post<svg
-                                    class="icon icon-end" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></a>
-                            <a class="textlink" href="#projects">See the ContextShift project</a>
+        <!-- Education -->
+        <section id="education" class="section">
+            <div class="container">
+                <div class="section-head">
+                    <h2 class="section-title">Education</h2>
+                </div>
+                <div class="research-list">
+                    <article class="research-row is-simple">
+                        <div class="row-title">
+                            <h3>Indian Institute of Technology Guwahati</h3>
+                            <p class="row-org">Bachelor&rsquo;s in Data Science &amp; Artificial Intelligence</p>
                         </div>
-                    </div>
-                    <figure class="feature-fig">
-                        <a class="feature-media" href="https://labscommunity.cohere.com/blog/2026/big-context-windows-are-not-memory/" target="_blank" rel="noopener" tabindex="-1">
-                            <img src="assets/cohere-blog-card.jpg" width="1080" height="1350" loading="lazy"
-                            alt="Cohere Labs community blog card: &ldquo;Long-term memory for LLMs isn&rsquo;t a bigger window&mdash;it&rsquo;s something you build on top of it, like summarizing or pruning what&rsquo;s no longer useful.&rdquo; Vijay Kumar, Data Science and AI student, Cohere Labs Community.">
-                        </a>
-                        <figcaption>As shared by Cohere Labs</figcaption>
-                    </figure>
-                </article>
+                        <p class="row-date mono-label">2023 to 2027<br>CPI 7.42</p>
+                    </article>
+                </div>
             </div>
         </section>
 
         <!-- Skills -->
-        <section id="skills" class="section band-paper">
-            <div class="wrap">
+        <section id="skills" class="section">
+            <div class="container">
                 <div class="section-head">
                     <h2 class="section-title">Skills</h2>
-                    <p class="skills-intro">From raw data to a running LLM system.</p>
                 </div>
-                <ol class="flow">
-                    <li class="flow-step">
-                        <span class="flow-node"><svg class="icon" aria-hidden="true"><use href="#i-table" /></svg></span>
-                        <h3>Data</h3>
-                        <p class="flow-sub">Explore it, clean it, store it.</p>
-                        <ul class="flow-list">
-                                <li>Pandas</li>
-                                <li>NumPy</li>
-                                <li>Matplotlib</li>
-                                <li>Seaborn</li>
-                                <li>EDA</li>
-                                <li>MySQL</li>
-                                <li class="is-used">MongoDB<span class="used-in">Tattva Edtech</span></li>
+                <div class="skill-rows">
+                    <div class="skill-row">
+                        <h3 class="mono-label">Data</h3>
+                        <ul class="pills">
+                            <li>Pandas</li>
+                            <li>NumPy</li>
+                            <li>Matplotlib</li>
+                            <li>Seaborn</li>
+                            <li>EDA</li>
+                            <li>MySQL</li>
+                            <li>MongoDB</li>
                         </ul>
-                    </li>
-                    <li class="flow-step">
-                        <span class="flow-node"><svg class="icon" aria-hidden="true"><use href="#i-brain-circuit" /></svg></span>
-                        <h3>Models</h3>
-                        <p class="flow-sub">Train and evaluate them.</p>
-                        <ul class="flow-list">
-                                <li>Machine learning</li>
-                                <li class="is-used">Deep learning<span class="used-in">GeoSR-4</span></li>
-                                <li>Neural networks</li>
-                                <li>Statistical modeling</li>
-                                <li class="is-used">PyTorch<span class="used-in">GeoSR-4</span></li>
-                                <li>TensorFlow</li>
-                                <li>Keras</li>
-                                <li>scikit-learn</li>
+                    </div>
+                    <div class="skill-row">
+                        <h3 class="mono-label">Models</h3>
+                        <ul class="pills">
+                            <li>Machine learning</li>
+                            <li>Deep learning</li>
+                            <li>Neural networks</li>
+                            <li>Statistical modeling</li>
+                            <li>PyTorch</li>
+                            <li>TensorFlow</li>
+                            <li>Keras</li>
+                            <li>scikit-learn</li>
                         </ul>
-                    </li>
-                    <li class="flow-step">
-                        <span class="flow-node"><svg class="icon" aria-hidden="true"><use href="#i-messages-square" /></svg></span>
-                        <h3>LLM systems</h3>
-                        <p class="flow-sub">Retrieval, memory and prompts.</p>
-                        <ul class="flow-list">
-                                <li class="is-used">Large language models<span class="used-in">ContextShift</span></li>
-                                <li>Foundation models</li>
-                                <li>Prompt engineering</li>
-                                <li class="is-used">Context management<span class="used-in">ContextShift</span></li>
-                                <li class="is-used">Retrieval-augmented generation (RAG)<span class="used-in">AstroBot, Just Learn Just Rojgar</span></li>
-                                <li>NLP</li>
-                                <li class="is-used">LangChain<span class="used-in">AstroBot</span></li>
-                                <li>Ollama</li>
+                    </div>
+                    <div class="skill-row">
+                        <h3 class="mono-label">LLM systems</h3>
+                        <ul class="pills">
+                            <li>Large language models</li>
+                            <li>Foundation models</li>
+                            <li>Prompt engineering</li>
+                            <li>Context management</li>
+                            <li>RAG</li>
+                            <li>NLP</li>
+                            <li>LangChain</li>
+                            <li>Ollama</li>
                         </ul>
-                    </li>
-                    <li class="flow-step">
-                        <span class="flow-node"><svg class="icon" aria-hidden="true"><use href="#i-rocket" /></svg></span>
-                        <h3>Shipping</h3>
-                        <p class="flow-sub">Package it, deploy it, keep it running.</p>
-                        <ul class="flow-list">
-                                <li class="is-used">Docker<span class="used-in">GeoSR-4</span></li>
-                                <li>AWS EC2</li>
-                                <li>Vercel</li>
-                                <li>Linux</li>
-                                <li>GitHub</li>
-                                <li>VS Code</li>
-                                <li>Jupyter</li>
-                                <li>Streamlit</li>
+                    </div>
+                    <div class="skill-row">
+                        <h3 class="mono-label">Shipping</h3>
+                        <ul class="pills">
+                            <li>Docker</li>
+                            <li>AWS EC2</li>
+                            <li>Vercel</li>
+                            <li>Linux</li>
+                            <li>GitHub</li>
+                            <li>VS Code</li>
+                            <li>Jupyter</li>
+                            <li>Streamlit</li>
                         </ul>
-                    </li>
-                </ol>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- Recognition -->
-        <section id="recognition" class="section band-mist">
-            <div class="wrap">
-                <h2 class="section-title">Recognition</h2>
-                <div class="years">
-                    <div class="year" style="--tone: #78879a">
-                        <h3 class="year-num">2023</h3>
-                        <ul class="year-list">
-                            <li><span class="kind"><svg class="icon" aria-hidden="true"><use href="#i-trophy" /></svg></span><div><p class="item-main">98th percentile</p><p class="item-sub">JEE Mains 2023</p></div></li>
-                            <li><span class="kind"><svg class="icon" aria-hidden="true"><use href="#i-trophy" /></svg></span><div><p class="item-main">Cleared</p><p class="item-sub">IAT 2023 admission test</p></div></li>
-                        </ul>
-                    </div>
-                    <div class="year" style="--tone: #5f8089">
-                        <h3 class="year-num">2024</h3>
-                        <ul class="year-list">
-                            <li><span class="kind"><svg class="icon" aria-hidden="true"><use href="#i-trophy" /></svg></span><div><p class="item-main">Rank 212</p><p class="item-sub">Trylitics'24 Data Science Hackathon, IIM Calcutta</p></div></li>
-                            <li><span class="kind"><svg class="icon" aria-hidden="true"><use href="#i-trophy" /></svg></span><div><p class="item-main">Rank 391</p><p class="item-sub">All India Placement Aptitude Test 2024, IIT Kharagpur. Certificate from Unstop (Oct 2024).</p></div></li>
-                        </ul>
-                    </div>
-                    <div class="year" style="--tone: #46757f">
-                        <h3 class="year-num">2025</h3>
-                        <ul class="year-list">
-                            <li><span class="kind"><svg class="icon" aria-hidden="true"><use href="#i-code-xml" /></svg></span><div><p class="item-main">CodeChef 2 star</p><p class="item-sub">Rating 1476</p></div></li>
-                            <li><span class="kind"><svg class="icon" aria-hidden="true"><use href="#i-award" /></svg></span><div><p class="item-main">HackerRank SQL</p><p class="item-sub">3-star certification</p></div></li>
-                            <li><span class="kind"><svg class="icon" aria-hidden="true"><use href="#i-award" /></svg></span><div><p class="item-main">ISRO Bharatiya Antariksh Hackathon</p><p class="item-sub">Certificate from Hack2skill (Sep 2025). RAG.</p></div></li>
-                        </ul>
-                    </div>
-                    <div class="year" style="--tone: #2f6f7a">
-                        <h3 class="year-num">2026</h3>
-                        <ul class="year-list">
-                            <li><span class="kind"><svg class="icon" aria-hidden="true"><use href="#i-code-xml" /></svg></span><div><p class="item-main">Codeforces Pupil</p><p class="item-sub">Max rating 1272</p></div></li>
-                            <li><span class="kind"><svg class="icon" aria-hidden="true"><use href="#i-award" /></svg></span><div><p class="item-main">Cohere Labs ML Summer School</p><p class="item-sub">Certificate (2026). LLMs, agentic AI, AI evaluation, reinforcement learning, real-world AI applications.</p></div></li>
-                        </ul>
-                    </div>
+        <!-- Blog -->
+        <section id="blog" class="section">
+            <div class="container">
+                <div class="section-head">
+                    <h2 class="section-title">Blog</h2>
                 </div>
+                <article class="blog-panel">
+                    <div class="blog-body">
+                        <p class="blog-meta mono-label"><time datetime="2026">2026</time><span>Cohere Labs community
+                                blog</span></p>
+                        <h3><a class="stretched-link"
+                                href="https://labscommunity.cohere.com/blog/2026/big-context-windows-are-not-memory/"
+                                target="_blank" rel="noopener">Big Context Windows Are Not Memory: What I Learned When My
+                                Chats Kept Dying</a></h3>
+                        <p class="blog-excerpt">&ldquo;Long-term memory for LLMs isn&rsquo;t a bigger window&mdash;it&rsquo;s
+                            something you build on top of it, like summarizing or pruning what&rsquo;s no longer
+                            useful.&rdquo;</p>
+                        <ul class="chips" aria-label="Topics">
+                            <li>LLMs</li>
+                            <li>Context management</li>
+                            <li>Open source</li>
+                        </ul>
+                    </div>
+                    <img class="blog-thumb" src="assets/cohere-blog-card.webp" width="1080" height="1350" loading="lazy"
+                        alt="Cohere Labs community blog card with the quote: Long-term memory for LLMs isn&rsquo;t a bigger window, it&rsquo;s something you build on top of it. Vijay Kumar, Data Science and AI student.">
+                </article>
             </div>
         </section>
     </main>
 
     <!-- Contact and footer -->
-    <footer id="contact" class="contact band-slate">
-        <div class="wrap">
-            <div class="contact-top">
-                <div class="contact-intro">
-                    <h2 class="contact-title">Want to work together?</h2>
-                    <p class="contact-lead">I&rsquo;m open to AI engineering roles, research and collaboration. Email is
-                        the fastest way to reach me.</p>
-                </div>
-                <div class="contact-mail-row">
-                    <a class="contact-mail" href="mailto:kumarviju2468@gmail.com">kumarviju2468@gmail.com</a>
-                    <button type="button" class="copy-btn" id="copy-email" data-copy="kumarviju2468@gmail.com">
-                        <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg><span class="copy-label">Copy email</span>
-                    </button>
+    <footer id="contact" class="site-footer on-dark">
+        <div class="container">
+            <div class="footer-cta">
+                <p class="footer-label mono-label">Open to internships</p>
+                <h2>Want to work together?</h2>
+                <p class="footer-lead">I&rsquo;m open to internships, AI engineering roles and research collaboration.
+                    Email is the fastest way to reach me.</p>
+                <div class="footer-actions">
+                    <a class="btn btn-light" href="mailto:kumarviju2468@gmail.com"><svg class="icon"
+                            aria-hidden="true"><use href="#i-mail" /></svg>Email me</a>
+                    <button type="button" class="btn btn-outline" id="copy-email"
+                        data-copy="kumarviju2468@gmail.com"><svg class="icon" aria-hidden="true"><use
+                                href="#i-copy" /></svg><span class="copy-label">Copy email</span></button>
                     <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
                 </div>
-            </div>
-
-            <div class="footer-bar">
-                <ul class="contact-links">
-                    <li><a href="https://github.com/Vijay6923" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>GitHub</a></li>
-                    <li><a href="https://www.linkedin.com/in/iamvijay7" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg>LinkedIn</a></li>
-                    <li><a href="assets/VijayKumar.pdf" target="_blank" rel="noopener" data-resume-open><svg class="icon" aria-hidden="true"><use href="#i-file-text" /></svg>View resume</a></li>
-                    <li><span><svg class="icon" aria-hidden="true"><use href="#i-map-pin" /></svg>Guwahati, India</span></li>
+                <ul class="footer-links">
+                    <li><a class="text-link" href="https://github.com/Vijay6923" target="_blank"
+                            rel="noopener">GitHub</a></li>
+                    <li><a class="text-link" href="https://www.linkedin.com/in/iamvijay7" target="_blank"
+                            rel="noopener">LinkedIn</a></li>
+                    <li><a class="text-link" href="assets/VijayKumar.pdf" target="_blank" rel="noopener"
+                            data-resume-open>View resume</a></li>
                 </ul>
-                <div class="footer-meta">
-                    <p class="copyright">&copy; 2026 Vijay Kumar</p>
-                    <a class="to-top" href="#home"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up" /></svg>Back to top</a>
-                </div>
+            </div>
+            <div class="footer-bar">
+                <p>&copy; 2026 Vijay Kumar</p>
+                <p>Built with HTML, CSS and a little JavaScript.</p>
+                <a class="text-link" href="#home"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up" /></svg>Back
+                    to top</a>
             </div>
         </div>
     </footer>
@@ -582,16 +629,16 @@
         <div class="resume-bar">
             <h2 class="resume-title" id="resume-title">Resume</h2>
             <div class="resume-actions">
-                <a class="textlink" href="assets/VijayKumar.pdf" download="Vijay_Kumar_Resume.pdf"><svg
-                        class="icon" aria-hidden="true"><use href="#i-download" /></svg>Download</a>
-                <button type="button" class="resume-close" id="resume-close"><svg class="icon"
+                <a class="text-link" href="assets/VijayKumar.pdf" download="Vijay_Kumar_Resume.pdf"><svg class="icon"
+                        aria-hidden="true"><use href="#i-download" /></svg>Download</a>
+                <button type="button" class="btn btn-outline btn-sm" id="resume-close"><svg class="icon"
                         aria-hidden="true"><use href="#i-x" /></svg>Close</button>
             </div>
         </div>
         <iframe class="resume-frame" id="resume-frame" title="Vijay Kumar's resume (PDF)"></iframe>
     </dialog>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=cohere1"></script>
 </body>
 
 </html>

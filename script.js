@@ -1,4 +1,65 @@
-// Portfolio interactions: mobile menu, active nav link, resume modal.
+// Portfolio interactions: theme, announcement bar, mobile menu, active link, resume modal, copy email, scroll reveal.
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---- Theme: system setting by default, saved choice after the visitor uses the toggle ----
+(function theme() {
+    const root = document.documentElement;
+    const btn = document.getElementById('theme-toggle');
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const metas = document.querySelectorAll('meta[name="theme-color"]');
+    const colours = { light: '#FFFFFF', dark: '#0E0E12' };
+
+    const saved = () => {
+        try {
+            const t = localStorage.getItem('theme');
+            return t === 'light' || t === 'dark' ? t : null;
+        } catch (e) {
+            return null;
+        }
+    };
+
+    const paint = (t) => {
+        root.setAttribute('data-theme', t);
+        metas.forEach((m) => {
+            m.removeAttribute('media');
+            m.setAttribute('content', colours[t]);
+        });
+        if (btn) btn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+
+    paint(root.getAttribute('data-theme') || (media.matches ? 'dark' : 'light'));
+    if (!btn) return;
+
+    btn.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        if (!reduceMotion) {
+            root.classList.add('theme-changing');
+            setTimeout(() => root.classList.remove('theme-changing'), 300);
+        }
+        paint(next);
+        try {
+            localStorage.setItem('theme', next);
+        } catch (e) { /* the choice just will not persist */ }
+    });
+
+    // Follow the system while the visitor has not chosen.
+    media.addEventListener('change', (e) => {
+        if (!saved()) paint(e.matches ? 'dark' : 'light');
+    });
+})();
+
+// ---- Announcement bar: can be dismissed for the rest of the visit ----
+(function announcement() {
+    const btn = document.getElementById('announce-close');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+        document.documentElement.classList.add('announce-off');
+        try {
+            sessionStorage.setItem('announce', 'off');
+        } catch (e) { /* it simply comes back on the next visit */ }
+    });
+})();
 
 // ---- Mobile menu ----
 (function menu() {
@@ -20,7 +81,7 @@
 
 // ---- Active section in nav ----
 // The current section is the last one whose top has passed a probe line near the upper third of the screen.
-// At the very top (the hero) nothing is active; at the very bottom the last section is.
+// At the very top nothing is active; at the very bottom the last section is.
 (function activeNav() {
     const anchors = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
     const items = anchors
@@ -29,14 +90,17 @@
     if (!items.length) return;
 
     const update = () => {
+        // Links hidden at this width (like Education on a tablet) cannot be highlighted.
+        const visible = items.filter((item) => item.link.offsetParent !== null);
+        if (!visible.length) return;
         const probe = window.innerHeight * 0.35;
         const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
         let current = null;
-        items.forEach((item) => {
+        visible.forEach((item) => {
             if (item.target.getBoundingClientRect().top <= probe) current = item.link;
         });
-        if (atEnd) current = items[items.length - 1].link;
-        if (items[0].target.getBoundingClientRect().top > probe) current = null;
+        if (atEnd) current = visible[visible.length - 1].link;
+        if (visible[0].target.getBoundingClientRect().top > probe) current = null;
 
         anchors.forEach((a) => {
             if (a === current) a.setAttribute('aria-current', 'true');
@@ -77,72 +141,76 @@
     triggers.forEach((a) => a.addEventListener('click', open));
     closeBtn.addEventListener('click', () => modal.close());
 
-    // Click on the dimmed backdrop (the dialog element itself, outside its content) closes it.
+    // A click on the dimmed backdrop (the dialog element itself, outside its content) closes it.
     modal.addEventListener('click', (e) => {
         if (e.target === modal) modal.close();
     });
 })();
 
-// ---- Hero spotlight: a soft glow that eases toward the pointer (decorative; skipped for touch and reduced motion) ----
-(function heroSpotlight() {
-    const hero = document.getElementById('home');
-    if (!hero) return;
-    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!canHover || reduce) return;
+// ---- Copy email: the label confirms the action, then resets ----
+(function copyEmail() {
+    const btn = document.getElementById('copy-email');
+    if (!btn) return;
+    const label = btn.querySelector('.copy-label');
+    const icon = btn.querySelector('use');
+    const status = document.getElementById('copy-status');
+    let timer;
 
-    let tx = 50, ty = 36, x = 50, y = 36, raf = null;
-    const tick = () => {
-        x += (tx - x) * 0.08;
-        y += (ty - y) * 0.08;
-        hero.style.setProperty('--mx', x.toFixed(2) + '%');
-        hero.style.setProperty('--my', y.toFixed(2) + '%');
-        raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.05 ? requestAnimationFrame(tick) : null;
+    const show = (ok) => {
+        label.textContent = ok ? 'Copied' : 'Copy failed';
+        icon.setAttribute('href', ok ? '#i-check' : '#i-copy');
+        if (status) status.textContent = ok ? 'Email address copied' : 'Could not copy the email address';
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+            label.textContent = 'Copy email';
+            icon.setAttribute('href', '#i-copy');
+            if (status) status.textContent = '';
+        }, 2200);
     };
-    hero.addEventListener('pointermove', (e) => {
-        const r = hero.getBoundingClientRect();
-        tx = ((e.clientX - r.left) / r.width) * 100;
-        ty = ((e.clientY - r.top) / r.height) * 100;
-        if (!raf) raf = requestAnimationFrame(tick);
-    });
-    hero.addEventListener('pointerleave', () => {
-        tx = 50;
-        ty = 36;
-        if (!raf) raf = requestAnimationFrame(tick);
+
+    // For browsers or contexts without the async clipboard API.
+    const fallback = (text) => {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+        document.body.appendChild(area);
+        area.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        area.remove();
+        return ok;
+    };
+
+    btn.addEventListener('click', async () => {
+        const text = btn.dataset.copy;
+        try {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
+                show(true);
+            } else {
+                show(fallback(text));
+            }
+        } catch (e) {
+            show(fallback(text));
+        }
     });
 })();
 
 // ---- Scroll reveal: content eases in as it enters the viewport (once). ----
 // Elements only get hidden after this script has set them up, so without JS everything stays visible.
 (function scrollReveal() {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce || !('IntersectionObserver' in window)) return;
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
 
-    const single = [
-        // [selector, delay in ms]
-        ['.section-head', 0],
-        ['.section-title', 0],
-        ['.about-lead', 0],
-        ['.about-intro', 80],
-        ['.edu', 180],
-        ['.tl-item', 0],
-        ['.project', 0],
-        ['.feature', 0],
-        ['.contact-title', 0],
-        ['.contact-lead', 80],
-        ['.contact-mail-row', 120],
-        ['.footer-bar', 0],
-    ];
-    // Parents whose children cascade in one after another.
-    const cascades = ['.flow', '.flow-list', '.figures', '.years', '.problems'];
+    // These blocks fade in on their own.
+    const single = ['.section-head', '.hero-media', '.about-pills', '.blog-panel', '.footer-cta'];
+    // Parents whose children cascade in one after another (60ms apart).
+    const cascades = ['.capabilities', '.project-grid', '.research-list', '.achievements-grid', '.skill-rows'];
 
     const targets = [];
-    single.forEach(([sel, delay]) => {
+    single.forEach((sel) => {
         document.querySelectorAll(sel).forEach((el) => {
-            // A title inside .section-head moves with its parent instead of on its own.
-            if (el.matches('.section-title') && el.closest('.section-head')) return;
             el.classList.add('reveal');
-            if (delay) el.style.setProperty('--d', delay + 'ms');
             targets.push(el);
         });
     });
@@ -189,58 +257,6 @@
         { passive: true }
     );
 
-    // Printing, or anything that needs the whole page, should never see hidden content.
+    // Printing needs the whole page.
     window.addEventListener('beforeprint', () => targets.forEach(show));
-})();
-
-// ---- Copy email: the label confirms the action, then resets ----
-(function copyEmail() {
-    const btn = document.getElementById('copy-email');
-    if (!btn) return;
-    const label = btn.querySelector('.copy-label');
-    const icon = btn.querySelector('use');
-    const status = document.getElementById('copy-status');
-    let timer;
-
-    const show = (ok) => {
-        label.textContent = ok ? 'Copied' : 'Copy failed';
-        icon.setAttribute('href', ok ? '#i-check' : '#i-copy');
-        btn.classList.toggle('is-copied', ok);
-        if (status) status.textContent = ok ? 'Email address copied' : 'Could not copy the email address';
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-            label.textContent = 'Copy email';
-            icon.setAttribute('href', '#i-copy');
-            btn.classList.remove('is-copied');
-            if (status) status.textContent = '';
-        }, 2200);
-    };
-
-    // For browsers or contexts without the async clipboard API.
-    const fallback = (text) => {
-        const area = document.createElement('textarea');
-        area.value = text;
-        area.setAttribute('readonly', '');
-        area.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
-        document.body.appendChild(area);
-        area.select();
-        let ok = false;
-        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-        area.remove();
-        return ok;
-    };
-
-    btn.addEventListener('click', async () => {
-        const text = btn.dataset.copy;
-        try {
-            if (navigator.clipboard && window.isSecureContext) {
-                await navigator.clipboard.writeText(text);
-                show(true);
-            } else {
-                show(fallback(text));
-            }
-        } catch (e) {
-            show(fallback(text));
-        }
-    });
 })();
