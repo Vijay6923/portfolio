@@ -12,7 +12,6 @@
     --band-blue: var(--wash-blue);
     --band-stone: var(--stone);
     --card-on-band: #FFFFFF;
-    --pill-fill: #FFFFFF;
     --link: #1863DC;
     --focus: #4C6EE6;
     --btn-bg: #17171C;
@@ -93,7 +92,6 @@
     --band-blue: var(--canvas);
     --band-stone: var(--canvas);
     --card-on-band: var(--stone);
-    --pill-fill: transparent;
     color-scheme: dark;
 }
 
@@ -117,7 +115,6 @@
         --band-blue: var(--canvas);
             --band-stone: var(--canvas);
         --card-on-band: var(--stone);
-        --pill-fill: transparent;
         color-scheme: dark;
     }
 }
@@ -600,10 +597,6 @@ strong {
     background: var(--band-stone);
 }
 
-#about .pills li {
-    background: var(--pill-fill);
-}
-
 .section-head {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
@@ -827,10 +820,6 @@ strong {
 }
 
 .about-education {
-    margin-top: var(--s-8);
-}
-
-.about-pills {
     margin-top: var(--s-8);
 }
 
@@ -1149,50 +1138,35 @@ strong {
 .blog-panel {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 220px;
-    gap: var(--s-7);
-    align-items: center;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: var(--s-8);
+    align-items: start;
     padding: var(--s-8);
     background: var(--wash-blue);
     border-radius: var(--r-lg);
 }
 
-.blog-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-3);
-    margin-bottom: var(--s-3);
+.blog-thumb {
+    width: 100%;
+    height: auto;
+    border-radius: var(--r-sm);
+}
+
+/* Taxonomy first, as on Cohere's blog index: pill chips with a coral outline and pale fill. */
+.blog-panel .chips li {
+    padding: var(--s-2) var(--s-4);
+    font-size: var(--fs-body);
+    border-radius: var(--r-pill);
 }
 
 .blog-panel h3 {
+    margin-top: var(--s-5);
+    max-width: 28ch;
+    font-family: var(--font-display);
     font-size: var(--fs-card-lg);
+    font-weight: 400;
     line-height: 1.2;
     letter-spacing: -0.01em;
-}
-
-.blog-panel h3 a {
-    text-decoration: none;
-}
-
-.blog-panel h3 a:hover {
-    text-decoration: underline;
-    text-underline-offset: 5px;
-}
-
-.stretched-link::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: var(--r-lg);
-}
-
-.blog-panel .stretched-link:focus-visible {
-    outline: none;
-}
-
-.blog-panel:focus-within {
-    outline: 2px solid var(--focus);
-    outline-offset: 3px;
 }
 
 .blog-excerpt {
@@ -1203,14 +1177,43 @@ strong {
     color: var(--text-muted);
 }
 
-.blog-panel .chips {
-    margin-top: var(--s-5);
+/* Date and source on the left, the one action on the right, above a hairline. */
+.blog-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4) var(--s-5);
+    margin-top: var(--s-6);
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--hairline);
 }
 
-.blog-thumb {
-    width: 220px;
-    height: auto;
-    border-radius: var(--r-sm);
+.blog-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-3);
+}
+
+/* The button is the card's only link; its ::after stretches over the whole card. */
+.stretched-link {
+    position: static;
+}
+
+.stretched-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--r-lg);
+}
+
+.blog-panel:focus-within {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+}
+
+.blog-panel .stretched-link:focus-visible {
+    outline: none;
 }
 
 /* ------------------------------------------------------------
@@ -1408,6 +1411,8 @@ strong {
     }
 
     .blog-panel {
+        grid-template-columns: 200px minmax(0, 1fr);
+        gap: var(--s-6);
         padding: var(--s-6);
     }
 }
@@ -1537,8 +1542,11 @@ strong {
     }
 
     .blog-thumb {
-        order: -1;
-        width: 140px;
+        width: 160px;
+    }
+
+    .blog-foot .btn {
+        width: 100%;
     }
 
     .site-footer {

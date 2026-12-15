@@ -240,7 +240,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     if (reduceMotion || !('IntersectionObserver' in window)) return;
 
     // These blocks fade in on their own.
-    const single = ['.section-head', '.photo-card', '.about-pills', '.blog-panel', '.footer-cta'];
+    const single = ['.section-head', '.photo-card', '.blog-panel', '.footer-cta'];
     // Parents whose children cascade in one after another (60ms apart).
     const cascades = ['.console-list', '.capabilities', '.research-list', '.achievements-grid', '.skill-rows'];
 
