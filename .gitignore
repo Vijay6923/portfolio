@@ -1,9 +1,11 @@
-# Local only: not part of the website
-ui/
-cohere/
+# macOS
+.DS_Store
+
+# Local tooling and reference material, not part of the site
 .claude/
 .agents/
 skills-lock.json
-.DS_Store
-assets/logos/source/
-assets/projects/source/
+cohere/
+
+# Full-size original images, kept locally; the site uses the optimised copies
+assets/img/**/source/
