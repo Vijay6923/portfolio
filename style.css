@@ -849,6 +849,12 @@ strong {
     gap: var(--s-1) var(--s-5);
 }
 
+/* The GitHub mark from the footer stands in for the words "Source code". It takes the card's own text colour. */
+.project-card .card-github {
+    margin-inline: calc(-1 * var(--s-2));
+    color: var(--card-fg);
+}
+
 .more {
     margin-top: var(--s-3);
 }
@@ -1627,18 +1633,6 @@ strong {
 
     .project-grid>.project-card.has-media .card-foot {
         align-self: start;
-    }
-
-    /* AstroBot has no banner, so its bullets take the right column. */
-    .project-grid>.project-card:not(.has-media) {
-        grid-template-rows: 1fr auto;
-        grid-template-areas:
-            'main detail'
-            'foot detail';
-    }
-
-    .project-grid>.project-card:not(.has-media) .card-foot {
-        align-self: end;
     }
 }
 
