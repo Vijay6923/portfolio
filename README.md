@@ -25,7 +25,7 @@ assets/
     loss-surface.js     the loss surface and gradient descent used by the hero
     hero-canvas.js      draws the animated hero background on a canvas
   img/
-    hero.webp           portrait shown in About
+    about.webp          portrait shown in About
     cohere-blog-card.webp
     og-image.png        preview image for shared links
     logos/              company logos in Experience
