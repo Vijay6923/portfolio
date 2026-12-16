@@ -11,7 +11,6 @@
     --wash-blue: #F1F5FF;
     --band-blue: var(--wash-blue);
     --band-stone: var(--stone);
-    --card-on-band: #FFFFFF;
     --link: #1863DC;
     --focus: #4C6EE6;
     --btn-bg: #17171C;
@@ -87,7 +86,6 @@
     --footer-label: var(--coral);
     --band-blue: var(--canvas);
     --band-stone: var(--canvas);
-    --card-on-band: var(--stone);
     color-scheme: dark;
 }
 
@@ -108,7 +106,6 @@
         --footer-label: var(--coral);
         --band-blue: var(--canvas);
             --band-stone: var(--canvas);
-        --card-on-band: var(--stone);
         color-scheme: dark;
     }
 }
@@ -238,12 +235,6 @@ strong {
     stroke-width: 1.5;
     stroke-linecap: round;
     stroke-linejoin: round;
-}
-
-.icon-lg {
-    width: 32px;
-    height: 32px;
-    stroke-width: 1.25;
 }
 
 /* Colours cross-fade for a moment when the theme is switched */
@@ -1011,40 +1002,79 @@ strong {
 }
 
 /* ------------------------------------------------------------
-   Achievements (warm stone cards)
+   Achievements: one block per year, rule-separated rows (Cohere's research-table pattern)
    ------------------------------------------------------------ */
-.achievements-grid {
+.award-year {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--s-5);
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: var(--s-4) var(--s-6);
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--text);
 }
 
-.stone-card {
+.award-year+.award-year {
+    margin-top: var(--s-6);
+}
+
+/* The year is the one large element; everything else stays small and quiet. */
+.award-year-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.4vw, 3.25rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+}
+
+.award-list li {
     display: flex;
-    flex-direction: column;
-    gap: var(--s-3);
-    padding: var(--s-6);
-    background: var(--card-on-band);
-    border-radius: var(--r-sm);
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--s-2) var(--s-5);
+    padding-block: var(--s-3);
+    border-top: 1px solid color-mix(in srgb, var(--text) 16%, transparent);
+    transition: border-color 250ms var(--ease);
 }
 
-.stone-card .icon-lg {
-    margin-bottom: var(--s-2);
+.award-list li:first-child {
+    padding-top: 0;
+    border-top: 0;
 }
 
-.stone-card h3 {
-    font-size: var(--fs-card);
+@media (hover: hover) {
+    .award-list li:not(:first-child):hover {
+        border-top-color: var(--text);
+    }
+}
+
+.award-text {
+    flex: 1 1 18rem;
+    min-width: 0;
+}
+
+.award-text h4 {
+    margin: 0;
+    font-size: var(--fs-lead);
+    font-weight: 500;
     line-height: 1.3;
 }
 
-.stone-desc {
+.award-text p {
+    margin-top: var(--s-1);
     color: var(--text-muted);
 }
 
-.stone-year {
-    margin-top: auto;
-    padding-top: var(--s-4);
-    border-top: 1px solid color-mix(in srgb, var(--text) 16%, transparent);
+/* The type of award, as the coral taxonomy pill used on Cohere's editorial pages. */
+.award-type {
+    flex: none;
+    padding: var(--s-1) var(--s-3);
+    font-size: var(--fs-small);
+    line-height: 1.4;
+    color: var(--text);
+    background: color-mix(in srgb, var(--coral) 8%, transparent);
+    border: 1px solid var(--coral);
+    border-radius: var(--r-pill);
 }
 
 /* ------------------------------------------------------------
@@ -1387,10 +1417,6 @@ strong {
         width: 100%;
     }
 
-    .achievements-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     /* One project per row on tablets: two columns left a short card beside a tall one. */
     .project-grid {
         grid-template-columns: minmax(0, 1fr);
@@ -1437,8 +1463,11 @@ strong {
     }
 
     .section-head,
-    .project-grid,
-    .achievements-grid {
+    .project-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .award-year {
         grid-template-columns: minmax(0, 1fr);
     }
 

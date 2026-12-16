@@ -215,7 +215,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     // These blocks fade in on their own.
     const single = ['.section-head', '.about-photo', '.blog-panel', '.footer-cta'];
     // Parents whose children cascade in one after another (60ms apart).
-    const cascades = ['.research-list', '.achievements-grid', '.skill-rows'];
+    const cascades = ['.research-list', '.award-ledger', '.skill-rows'];
 
     const targets = [];
     single.forEach((sel) => {
