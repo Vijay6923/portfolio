@@ -21,13 +21,11 @@
     --green: #003C33;
     --cobalt: #2B44A6;
     --near-black: #17171C;
-    --console-bg: var(--stone);
     --footer-bg: var(--stone);
     --footer-label: var(--text-muted);
     --surface-line: color-mix(in srgb, var(--text) 22%, transparent);
     --coral: #FF7759;
     --coral-soft: #FFAD9B;
-    --live: #16A34A;
     --on-dark: #FFFFFF;
     --on-dark-muted: #93939F;
     --panel-surface: rgba(255, 255, 255, 0.06);
@@ -38,7 +36,7 @@
     --font-body: 'Inter', Arial, ui-sans-serif, system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-    --fs-hero: clamp(2.75rem, 9.5vw, 6rem);
+    --fs-hero: clamp(3.5rem, 10vw, 8rem);
     --fs-display: clamp(2.25rem, 6vw, 4.5rem);
     --fs-h2: clamp(2rem, 4.5vw, 3rem);
     --fs-card-lg: clamp(1.5rem, 3vw, 2rem);
@@ -86,9 +84,7 @@
     --btn-bg: #FFFFFF;
     --btn-text: #17171C;
     --footer-bg: #000000;
-    --console-bg: var(--near-black);
     --footer-label: var(--coral);
-    --live: #4ADE80;
     --band-blue: var(--canvas);
     --band-stone: var(--canvas);
     --card-on-band: var(--stone);
@@ -109,9 +105,7 @@
         --btn-bg: #FFFFFF;
         --btn-text: #17171C;
         --footer-bg: #000000;
-        --console-bg: var(--near-black);
         --footer-label: var(--coral);
-        --live: #4ADE80;
         --band-blue: var(--canvas);
             --band-stone: var(--canvas);
         --card-on-band: var(--stone);
@@ -360,8 +354,7 @@ strong {
 }
 
 /* Inline links inside running text use the editorial blue */
-.points a,
-.capability p a {
+.points a {
     color: var(--link);
     text-underline-offset: 3px;
 }
@@ -621,7 +614,42 @@ strong {
    Hero
    ------------------------------------------------------------ */
 .hero {
-    padding-block: var(--s-10) var(--s-9);
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: clamp(560px, 84vh, 840px);
+    min-height: clamp(560px, 84svh, 840px);
+    padding-block: var(--s-9);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* The animated loss surface sits behind everything and fades out at the top and bottom edges. */
+.hero-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    animation: stage-in 1400ms var(--ease) 200ms backwards;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 80%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 80%, transparent 100%);
+}
+
+.hero-stage canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+@keyframes stage-in {
+    from {
+        opacity: 0;
+    }
+}
+
+.hero>.container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
 }
 
 .hero-copy {
@@ -631,28 +659,33 @@ strong {
     text-align: center;
 }
 
+/* The name is the memorable thing: one very large, tight line. Everything else stays quiet. */
 .hero h1 {
     font-family: var(--font-display);
     font-size: var(--fs-hero);
-    line-height: 1;
-    letter-spacing: -0.02em;
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
 }
 
 .hero-role {
-    margin-top: var(--s-5);
+    max-width: 34ch;
+    margin-top: var(--s-6);
     font-size: var(--fs-card);
     line-height: 1.3;
+    text-wrap: balance;
 }
 
 .hero-intro {
-    max-width: 60ch;
+    max-width: 54ch;
     margin-top: var(--s-4);
     font-size: var(--fs-lead);
     line-height: 1.4;
     color: var(--text-muted);
 }
 
-/* One page-load sequence: the four hero lines rise in, 70ms apart (about 0.7s in all). */
+/* One page-load sequence: the name, role, intro and buttons rise in 70ms apart. */
 .hero-copy>* {
     animation: rise 450ms var(--ease) backwards;
 }
@@ -681,146 +714,50 @@ strong {
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: var(--s-2) var(--s-5);
-    margin-top: var(--s-6);
-}
-
-.hero-media {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-    gap: var(--s-5);
-    margin-top: var(--s-9);
-}
-
-.console-card {
-    display: flex;
-    flex-direction: column;
-    padding: var(--s-6);
-    color: var(--text);
-    background: var(--console-bg);
-    border-radius: var(--r-lg);
-}
-
-.console-list {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-}
-
-.console-list li {
-    flex: 1;
-}
-
-.console-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
     gap: var(--s-3);
-    padding-bottom: var(--s-4);
-}
-
-.console-title {
-    font-size: var(--fs-small);
-    font-weight: 500;
-    line-height: 1.4;
-    color: var(--text-muted);
-}
-
-.status-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--s-2);
-    padding: var(--s-1) var(--s-3);
-    font-size: var(--fs-micro);
-    line-height: 1.4;
-    border: 1px solid var(--surface-line);
-    border-radius: var(--r-pill);
-}
-
-.status-dot {
-    width: 8px;
-    height: 8px;
-    background: var(--live);
-    border-radius: 50%;
-}
-
-.console-list li {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--s-5);
-    padding: var(--s-4) 0;
-    border-top: 1px solid var(--surface-line);
-}
-
-.console-name {
-    font-size: var(--fs-body);
-    font-weight: 500;
-}
-
-.console-note {
-    margin-top: 2px;
-    font-size: var(--fs-small);
-    line-height: 1.4;
-    color: var(--text-muted);
-}
-
-.metric {
-    flex: none;
-    padding: var(--s-1) var(--s-3);
-    font-family: var(--font-mono);
-    font-size: var(--fs-small);
-    line-height: 1.4;
-    letter-spacing: 0.28px;
-    border: 1px solid var(--surface-line);
-    border-radius: var(--r-pill);
-}
-
-.photo-card {
-    overflow: hidden;
-    background: var(--stone);
-    border-radius: var(--r-lg);
-}
-
-.photo-card img {
-    width: 100%;
-    height: 100%;
-    min-height: 320px;
-    object-fit: cover;
-    object-position: 50% 22%;
+    margin-top: var(--s-6);
 }
 
 /* ------------------------------------------------------------
    About
    ------------------------------------------------------------ */
-.capabilities {
+.about-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--s-6);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-areas: 'main photo';
+    column-gap: var(--s-8);
+    align-items: center; /* the text sits level with the middle of the portrait */
 }
 
-.capability {
-    padding-top: var(--s-5);
-    border-top: 1px solid var(--text);
+.about-main {
+    grid-area: main;
 }
 
-.capability h3 {
-    font-size: var(--fs-card);
-    line-height: 1.3;
+.about-main .section-head {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: var(--s-7);
 }
 
-.capability p {
-    margin-top: var(--s-3);
-    color: var(--text-muted);
+.photo-card {
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    background: var(--stone);
+    border-radius: var(--r-xl);
 }
 
-.capability .text-link {
-    margin-top: var(--s-2);
+.photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;
 }
 
-.about-education {
-    margin-top: var(--s-8);
+/* The portrait stays fixed in view while the page scrolls past it, up to the end of the section. */
+.about-photo {
+    grid-area: photo;
+    position: sticky;
+    top: calc(var(--nav-h) + var(--s-6));
+    align-self: start;
 }
 
 /* ------------------------------------------------------------
@@ -1392,6 +1329,10 @@ strong {
         display: none;
     }
 
+    .about-grid {
+        column-gap: var(--s-6);
+    }
+
     .header-row {
         display: flex;
     }
@@ -1492,11 +1433,10 @@ strong {
     }
 
     .hero {
-        padding-block: var(--s-9) var(--s-8);
+        padding-block: var(--s-8);
     }
 
     .section-head,
-    .capabilities,
     .project-grid,
     .achievements-grid {
         grid-template-columns: minmax(0, 1fr);
@@ -1506,17 +1446,32 @@ strong {
         margin-bottom: var(--s-7);
     }
 
-    .hero-media {
+    /* On a phone the portrait sits between the intro and the education line. */
+    .about-grid {
         grid-template-columns: minmax(0, 1fr);
-        margin-top: var(--s-8);
+        grid-template-areas:
+            'head'
+            'photo'
+            'body';
+        align-items: start;
     }
 
-    .console-card {
-        padding: var(--s-5);
+    .about-main {
+        display: contents;
     }
 
-    .photo-card img {
-        min-height: 0;
+    .about-main .section-head {
+        grid-area: head;
+        margin-bottom: var(--s-6);
+    }
+
+    .about-body {
+        grid-area: body;
+    }
+
+    .about-photo {
+        position: static;
+        margin-bottom: var(--s-7);
         aspect-ratio: 4 / 3;
     }
 
@@ -1572,14 +1527,6 @@ strong {
         flex-direction: column;
         align-items: flex-start;
         margin-top: var(--s-9);
-    }
-}
-
-@media (max-width: 424px) {
-    .console-list li {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: var(--s-2);
     }
 }
 
